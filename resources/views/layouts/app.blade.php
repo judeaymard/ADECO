@@ -285,7 +285,7 @@
                 <!-- Menus de navigation centrés -->
                 <nav class="nav-links" id="siteNavLinks" aria-label="Navigation">
                     <a href="#accueil" class="active"><span class="nav-text">Accueil</span></a>
-                    <a href="#apropos"><span class="nav-text">À&nbsp;propos</span></a>
+                    <a href="#apropos"><span class="nav-text">À propos</span></a>
                     <a href="#programme"><span class="nav-text">Événements</span></a>
                     <a href="#speakers"><span class="nav-text">Actualités</span></a>
                     <a href="#editions"><span class="nav-text">Médiathèque</span></a>
@@ -326,6 +326,14 @@
     <!-- Scripts interactifs pour 100% de fidélité et interactivité réelle -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // 0. Sanitize spaces in nav links to prevent font glyph bugs with non-breaking spaces
+            const navLinksContainer = document.getElementById('siteNavLinks');
+            if (navLinksContainer) {
+                navLinksContainer.querySelectorAll('a').forEach(a => {
+                    a.innerHTML = a.innerHTML.replace(/&nbsp;|\u00a0/g, ' ');
+                });
+            }
+
             // 1. Toast helper
             window.showSimaToast = function(msg) {
                 const toast = document.getElementById('simaToast');
