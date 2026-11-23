@@ -170,6 +170,19 @@
             white-space: nowrap !important;
         }
 
+        /* Agrandissement et mise en valeur du Logo */
+        .vitrine .logo--header .logo-image {
+            height: 76px !important;
+            max-height: 80px !important;
+            width: auto !important;
+            object-fit: contain !important;
+            transition: transform 0.25s ease !important;
+        }
+
+        .vitrine .logo--header:hover .logo-image {
+            transform: scale(1.03) !important;
+        }
+
         .menu-toggle span {
             background: #01396b !important;
         }
@@ -206,7 +219,7 @@
                 justify-content: space-between !important;
                 position: relative !important;
                 width: min(1180px, 100% - 48px) !important;
-                height: 76px !important;
+                height: 88px !important;
                 margin: auto !important;
             }
 
@@ -229,12 +242,16 @@
                 display: flex !important;
                 justify-content: space-between !important;
                 align-items: center !important;
+                height: 80px !important;
+            }
+            .vitrine .logo--header .logo-image {
+                height: 66px !important;
             }
             .nav-links {
                 display: none !important;
                 flex-direction: column !important;
                 position: absolute !important;
-                top: 76px !important;
+                top: 80px !important;
                 left: 0 !important;
                 right: 0 !important;
                 background: #ffffff !important;
@@ -289,7 +306,7 @@
             <span class="scroll-progress" aria-hidden="true"></span>
             <div class="nav-wrap">
                 <a class="logo logo--header" aria-label="Groupe ADECO, retour à l’accueil" href="/">
-                    <img class="managed-image logo-image" src="{{ asset('brand/adeco-logo-cropped.png') }}" alt="Logo Groupe ADECO" style="height: 60px; width: auto; object-fit: contain;" />
+                    <img class="managed-image logo-image" src="{{ asset('brand/adeco-logo-cropped.png') }}" alt="Logo Groupe ADECO" style="height: 76px; width: auto; object-fit: contain;" />
                 </a>
 
                 <!-- Menus de navigation centrés -->
