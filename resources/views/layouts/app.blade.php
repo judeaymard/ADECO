@@ -28,6 +28,23 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
+        /* Déclaration des polices officielles Gotham de simaonline.net */
+        @font-face {
+            font-family: 'Gotham';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('{{ asset("fonts/Gotham-Book.otf") }}') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'Gotham';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url('{{ asset("fonts/Gotham-Bold.otf") }}') format('opentype');
+        }
+
         /* Respect strict de la directive utilisateur :
            1. Header en BLANC avec écritures en BLEU.
            2. ZERO couleur jaune ou or nulle part.
@@ -48,16 +65,23 @@
 
         .nav-links {
             text-transform: none !important;
-            font-size: 15px !important;
-            gap: 26px !important;
+            font-family: 'Gotham', 'Montserrat', -apple-system, sans-serif !important;
+            font-size: 14px !important;
+            gap: 28px !important;
+            white-space: nowrap !important;
         }
 
         .nav-links > a:not(.nav-cta) {
             color: #01396b !important;
-            font-weight: 600 !important;
-            font-size: 15px !important;
-            letter-spacing: normal !important;
-            padding: 8px 2px !important;
+            font-family: 'Gotham', 'Montserrat', -apple-system, sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 14px !important;
+            letter-spacing: 0.02em !important;
+            padding: 8px 4px !important;
+            white-space: nowrap !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            flex-shrink: 0 !important;
         }
 
         .nav-links > a:not(.nav-cta):hover,
@@ -73,6 +97,7 @@
 
         .nav-links > a.active {
             color: #014e93 !important;
+            font-family: 'Gotham', 'Montserrat', -apple-system, sans-serif !important;
             font-weight: 700 !important;
         }
 
@@ -207,7 +232,7 @@
                 <!-- Menus de navigation centrés -->
                 <nav class="nav-links" id="siteNavLinks" aria-label="Navigation">
                     <a href="#accueil" class="active">Accueil</a>
-                    <a href="#apropos">À propos</a>
+                    <a href="#apropos">À&nbsp;propos</a>
                     <a href="#programme">Événements</a>
                     <a href="#speakers">Actualités</a>
                     <a href="#editions">Médiathèque</a>
