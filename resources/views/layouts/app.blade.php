@@ -22,13 +22,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
 
     <!-- Feuille de style originale SIMA 100% fidèle avec les directives couleurs de l'utilisateur -->
-    <link rel="stylesheet" href="{{ asset('sima-original.css') }}">
+    <link rel="stylesheet" href="{{ asset('sima-original.css') }}?v={{ file_exists(public_path('sima-original.css')) ? filemtime(public_path('sima-original.css')) : time() }}">
 
     <!-- Styles et Scripts compilés par Vite (Tailwind CSS v4 & Alpine.js) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-        /* Déclaration des polices officielles Gotham de simaonline.net */
+        /* Déclaration des polices officielles Gotham de simaonline.net (400, 500, 600, 700, 800) */
         @font-face {
             font-family: 'Gotham';
             font-style: normal;
@@ -40,7 +40,31 @@
         @font-face {
             font-family: 'Gotham';
             font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url('{{ asset("fonts/Gotham-Book.otf") }}') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'Gotham';
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url('{{ asset("fonts/Gotham-Bold.otf") }}') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'Gotham';
+            font-style: normal;
             font-weight: 700;
+            font-display: swap;
+            src: url('{{ asset("fonts/Gotham-Bold.otf") }}') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'Gotham';
+            font-style: normal;
+            font-weight: 800;
             font-display: swap;
             src: url('{{ asset("fonts/Gotham-Bold.otf") }}') format('opentype');
         }
@@ -63,47 +87,77 @@
             box-shadow: 0 2px 10px rgba(1, 57, 107, 0.06) !important;
         }
 
-        .nav-links {
+        .vitrine .nav-links {
             text-transform: none !important;
             font-family: 'Gotham', 'Montserrat', -apple-system, sans-serif !important;
             font-size: 14px !important;
-            gap: 28px !important;
+            gap: 32px !important;
             white-space: nowrap !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
 
-        .nav-links > a:not(.nav-cta) {
+        .vitrine .nav-links > a,
+        .vitrine .nav-links > a:not(.nav-cta) {
             color: #01396b !important;
             font-family: 'Gotham', 'Montserrat', -apple-system, sans-serif !important;
             font-weight: 700 !important;
             font-size: 14px !important;
             letter-spacing: 0.02em !important;
-            padding: 8px 4px !important;
+            padding: 8px 0 !important;
+            display: inline-block !important;
+            width: auto !important;
+            max-width: max-content !important;
+            min-width: 0 !important;
+            flex: 0 0 auto !important;
             white-space: nowrap !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            flex-shrink: 0 !important;
+            word-spacing: normal !important;
+            text-align: center !important;
+            text-decoration: none !important;
+            position: relative !important;
+            box-sizing: border-box !important;
+            transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
         }
 
-        .nav-links > a:not(.nav-cta):hover,
-        .nav-links > a:not(.nav-cta):focus-visible {
+        .vitrine .nav-links > a:hover,
+        .vitrine .nav-links > a:focus-visible {
             color: #014e93 !important;
+            transform: translateY(-2px) !important;
         }
 
-        .nav-links > a:not(.nav-cta):after {
+        .vitrine .nav-links > a:after {
+            content: "" !important;
             background: #014e93 !important;
             height: 2.5px !important;
-            border-radius: 2px !important;
+            border-radius: 99px !important;
+            position: absolute !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            right: auto !important;
+            transform: scaleX(0) !important;
+            transform-origin: center !important;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
         }
 
-        .nav-links > a.active {
+        .vitrine .nav-links > a:hover:after,
+        .vitrine .nav-links > a:focus-visible:after,
+        .vitrine .nav-links > a.active:after {
+            transform: scaleX(1) !important;
+        }
+
+        .vitrine .nav-links > a.active {
             color: #014e93 !important;
             font-family: 'Gotham', 'Montserrat', -apple-system, sans-serif !important;
             font-weight: 700 !important;
         }
 
-        .nav-links > a.active:after {
-            background: #014e93 !important;
-            transform: scaleX(1) !important;
+        .vitrine .nav-links > a .nav-text {
+            display: inline !important;
+            white-space: nowrap !important;
         }
 
         .menu-toggle span {
@@ -155,7 +209,6 @@
                 justify-content: center !important;
                 gap: 32px !important;
                 text-transform: none !important;
-                font-size: 15px !important;
                 margin: 0 !important;
             }
         }
@@ -231,12 +284,12 @@
 
                 <!-- Menus de navigation centrés -->
                 <nav class="nav-links" id="siteNavLinks" aria-label="Navigation">
-                    <a href="#accueil" class="active">Accueil</a>
-                    <a href="#apropos">À&nbsp;propos</a>
-                    <a href="#programme">Événements</a>
-                    <a href="#speakers">Actualités</a>
-                    <a href="#editions">Médiathèque</a>
-                    <a href="#contact">Contact</a>
+                    <a href="#accueil" class="active"><span class="nav-text">Accueil</span></a>
+                    <a href="#apropos"><span class="nav-text">À&nbsp;propos</span></a>
+                    <a href="#programme"><span class="nav-text">Événements</span></a>
+                    <a href="#speakers"><span class="nav-text">Actualités</span></a>
+                    <a href="#editions"><span class="nav-text">Médiathèque</span></a>
+                    <a href="#contact"><span class="nav-text">Contact</span></a>
                 </nav>
 
                 <div class="nav-actions" style="display: flex; align-items: center; gap: 14px;">
