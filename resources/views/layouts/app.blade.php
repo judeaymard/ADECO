@@ -46,9 +46,18 @@
             box-shadow: 0 2px 10px rgba(1, 57, 107, 0.06) !important;
         }
 
+        .nav-links {
+            text-transform: none !important;
+            font-size: 15px !important;
+            gap: 26px !important;
+        }
+
         .nav-links > a:not(.nav-cta) {
             color: #01396b !important;
-            font-weight: 700 !important;
+            font-weight: 600 !important;
+            font-size: 15px !important;
+            letter-spacing: normal !important;
+            padding: 8px 2px !important;
         }
 
         .nav-links > a:not(.nav-cta):hover,
@@ -58,14 +67,18 @@
 
         .nav-links > a:not(.nav-cta):after {
             background: #014e93 !important;
+            height: 2.5px !important;
+            border-radius: 2px !important;
         }
 
         .nav-links > a.active {
             color: #014e93 !important;
+            font-weight: 700 !important;
         }
 
         .nav-links > a.active:after {
             background: #014e93 !important;
+            transform: scaleX(1) !important;
         }
 
         .menu-toggle span {
@@ -163,12 +176,11 @@
 
                 <nav class="nav-links" id="siteNavLinks" aria-label="Navigation">
                     <a href="#accueil" class="active">Accueil</a>
-                    <a href="#programme">Programme</a>
-                    <a href="#speakers">Intervenants</a>
-                    <a href="#entites">Nos entités</a>
-                    <a href="#partenaires">Partenaires</a>
-                    <a href="/fr/formations">Formation</a>
-                    <a href="/fr/reservations">Réservations</a>
+                    <a href="#apropos">À propos</a>
+                    <a href="#programme">Événements</a>
+                    <a href="#speakers">Actualités</a>
+                    <a href="#editions">Médiathèque</a>
+                    <a href="#contact">Contact</a>
                     <a class="nav-cta" href="/fr/inscription">S’inscrire<span class="nav-cta-arrow" aria-hidden="true">→</span></a>
                     <span class="languages language-fr" role="group" aria-label="Choix de la langue">
                         <span class="language-indicator" aria-hidden="true"></span>
@@ -399,20 +411,39 @@
             }
 
             // 10. Active nav spy on scroll
-            const sections = document.querySelectorAll('section[id]');
+            const sectionTargetMap = {
+                'accueil': '#accueil',
+                'apropos': '#apropos',
+                'programme': '#programme',
+                'speakers': '#speakers',
+                'impact': '#speakers',
+                'entites': '#speakers',
+                'partenaires': '#speakers',
+                'editions': '#editions',
+                'contact': '#contact',
+                'inscription': '#contact'
+            };
             const navAnchors = document.querySelectorAll('.nav-links > a[href^="#"]');
             window.addEventListener('scroll', () => {
-                let current = '';
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop - 100;
-                    if (pageYOffset >= sectionTop) {
-                        current = section.getAttribute('id');
+                let currentHref = '#accueil';
+                const scrollPos = window.pageYOffset + 140;
+
+                if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 100)) {
+                    currentHref = '#contact';
+                } else {
+                    for (const [secId, targetHref] of Object.entries(sectionTargetMap)) {
+                        const secEl = document.getElementById(secId);
+                        if (secEl && scrollPos >= secEl.offsetTop) {
+                            currentHref = targetHref;
+                        }
                     }
-                });
+                }
+
                 navAnchors.forEach(a => {
-                    a.classList.remove('active');
-                    if (a.getAttribute('href') === '#' + current) {
+                    if (a.getAttribute('href') === currentHref) {
                         a.classList.add('active');
+                    } else {
+                        a.classList.remove('active');
                     }
                 });
             });
