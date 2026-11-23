@@ -33,6 +33,9 @@
             <a href="{{ route('speakers') }}" class="sima-nav-link {{ request()->routeIs('speakers') ? '!text-[#014e93] !font-black' : '' }}">
                 Speakers
             </a>
+            <a href="{{ route('home') }}#retrospective" class="sima-nav-link">
+                Galerie
+            </a>
             <a href="{{ route('reservations') }}" class="sima-nav-link {{ request()->routeIs('reservations') ? '!text-[#014e93] !font-black' : '' }}">
                 Réservations
             </a>
@@ -100,6 +103,9 @@
             </a>
             <a href="{{ route('speakers') }}" @click="mobileMenuOpen = false" class="block text-2xl font-black text-[#01396b] hover:text-[#014e93] transition-colors py-2 border-b border-slate-100">
                 SPEAKERS & INTERVENANTS
+            </a>
+            <a href="{{ route('home') }}#retrospective" @click="mobileMenuOpen = false" class="block text-2xl font-black text-[#01396b] hover:text-[#014e93] transition-colors py-2 border-b border-slate-100">
+                GALERIE RÉTROSPECTIVE
             </a>
             <a href="{{ route('reservations') }}" @click="mobileMenuOpen = false" class="block text-2xl font-black text-[#01396b] hover:text-[#014e93] transition-colors py-2 border-b border-slate-100">
                 CONSULTER MA RÉSERVATION

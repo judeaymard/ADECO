@@ -402,7 +402,222 @@
     </section>
 
     <!-- =========================================================================
-         6. SECTION PARTENAIRES & SPONSORS
+         6. SECTION RÉTROSPECTIVE & GALERIE DES CAPTURES TÉMOINS
+         ========================================================================= -->
+    <section id="retrospective" class="py-20 md:py-28 bg-[#f8fafc] border-b border-[#e2e8f0]" 
+             x-data="{ 
+                lightboxOpen: false, 
+                activeImg: '', 
+                activeTitle: '',
+                openLightbox(img, title) {
+                    this.activeImg = img;
+                    this.activeTitle = title;
+                    this.lightboxOpen = true;
+                }
+             }">
+        <div class="max-w-[1180px] w-full mx-auto px-4 md:px-6">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div class="max-w-2xl space-y-3">
+                    <span class="inline-block text-xs font-black uppercase tracking-widest text-[#014e93] bg-[#f0f7ff] px-3.5 py-1.5 rounded-full border border-[#014e93]/20">
+                        IMMERSION & TÉMOIGNAGES
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#01396b] tracking-tight">
+                        Rétrospective & Galerie Officielle
+                    </h2>
+                    <p class="text-[#64748b] text-base">
+                        Revivez l'atmosphère unique du salon : panels de haut niveau, négociations au marché B2B, masterclasses BOOST et showcases live.
+                    </p>
+                </div>
+
+                <div class="text-xs font-bold text-[#64748b] bg-white px-4 py-2.5 rounded-full border border-[#e2e8f0] shadow-sm">
+                    Captures et archives haute définition
+                </div>
+            </div>
+
+            <!-- Mosaïque des Captures Réelles Témoins -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Carte 1 : Ambiance Scénique & Rétrospective -->
+                <div class="sima-card overflow-hidden group cursor-pointer"
+                     @click="openLightbox('/screenshots/step_21_shot_4.png', 'Rétrospective de l\'édition précédente — Ambiance & Showcases')">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                        <img src="/screenshots/step_21_shot_4.png" 
+                             alt="Rétrospective SIMA" 
+                             loading="lazy"
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#01396b]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                            <span class="text-white text-xs font-bold uppercase tracking-wider flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                Agrandir la vue témoin
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-[#014e93] bg-[#f0f7ff] px-2 py-0.5 rounded">Rétrospective</span>
+                        <h4 class="text-lg font-black text-[#01396b] mt-1">Moments forts & Clichés de scène</h4>
+                        <p class="text-xs text-[#64748b] mt-1">Concerts et networking au Sofitel Hôtel Ivoire.</p>
+                    </div>
+                </div>
+
+                <!-- Carte 2 : Rencontres Speakers & Intervenants -->
+                <div class="sima-card overflow-hidden group cursor-pointer"
+                     @click="openLightbox('/screenshots/step_15_shot_9.png', 'Annuaire des Conférenciers & Experts Internationaux')">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                        <img src="/screenshots/step_15_shot_9.png" 
+                             alt="Speakers SIMA" 
+                             loading="lazy"
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#01396b]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                            <span class="text-white text-xs font-bold uppercase tracking-wider flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                Agrandir la vue témoin
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-[#014e93] bg-[#f0f7ff] px-2 py-0.5 rounded">Speakers</span>
+                        <h4 class="text-lg font-black text-[#01396b] mt-1">Plateau d'experts internationaux</h4>
+                        <p class="text-xs text-[#64748b] mt-1">Directeurs de majors, labels et institutions culturelles.</p>
+                    </div>
+                </div>
+
+                <!-- Carte 3 : Pôles & Chiffres Clés d'Impact -->
+                <div class="sima-card overflow-hidden group cursor-pointer"
+                     @click="openLightbox('/screenshots/step_19_shot_6.png', 'Pôles SIMA Expo, Boost, Live & Pro et Chiffres clés')">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                        <img src="/screenshots/step_19_shot_6.png" 
+                             alt="Écosystème SIMA" 
+                             loading="lazy"
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#01396b]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                            <span class="text-white text-xs font-bold uppercase tracking-wider flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                Agrandir la vue témoin
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-[#014e93] bg-[#f0f7ff] px-2 py-0.5 rounded">Écosystème</span>
+                        <h4 class="text-lg font-black text-[#01396b] mt-1">4 Entités, Une seule communauté</h4>
+                        <p class="text-xs text-[#64748b] mt-1">SIMA Expo, SIMA Boost, SIMA Live et SIMA Pro.</p>
+                    </div>
+                </div>
+
+                <!-- Carte 4 : Formations Professionnelles BOOST -->
+                <div class="sima-card overflow-hidden group cursor-pointer"
+                     @click="openLightbox('/screenshots/step_23_shot_2.png', 'Catalogue des Formations Certifiantes BOOST by SIMA')">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                        <img src="/screenshots/step_23_shot_2.png" 
+                             alt="Formations BOOST by SIMA" 
+                             loading="lazy"
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#01396b]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                            <span class="text-white text-xs font-bold uppercase tracking-wider flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                Agrandir la vue témoin
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-[#014e93] bg-[#f0f7ff] px-2 py-0.5 rounded">Académie</span>
+                        <h4 class="text-lg font-black text-[#01396b] mt-1">Modules BOOST Certifiants</h4>
+                        <p class="text-xs text-[#64748b] mt-1">Management, contrats, streaming et beatmaking pro.</p>
+                    </div>
+                </div>
+
+                <!-- Carte 5 : Tunnel d'Inscription Multi-Étapes -->
+                <div class="sima-card overflow-hidden group cursor-pointer"
+                     @click="openLightbox('/screenshots/step_27_shot_2.png', 'Tunnel d\'Accréditation & Stepper d\'Inscription')">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                        <img src="/screenshots/step_27_shot_2.png" 
+                             alt="Inscription SIMA" 
+                             loading="lazy"
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#01396b]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                            <span class="text-white text-xs font-bold uppercase tracking-wider flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                Agrandir la vue témoin
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-[#014e93] bg-[#f0f7ff] px-2 py-0.5 rounded">Billetterie</span>
+                        <h4 class="text-lg font-black text-[#01396b] mt-1">Parcours d'Inscription Fluide</h4>
+                        <p class="text-xs text-[#64748b] mt-1">Sélection de pass, saisie de profil et confirmation immédiate.</p>
+                    </div>
+                </div>
+
+                <!-- Carte 6 : Programme Détaillé par Jour -->
+                <div class="sima-card overflow-hidden group cursor-pointer"
+                     @click="openLightbox('/screenshots/step_15_shot_5.png', 'Programme et Agenda Officiel des Sessions')">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                        <img src="/screenshots/step_15_shot_5.png" 
+                             alt="Agenda SIMA" 
+                             loading="lazy"
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#01396b]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                            <span class="text-white text-xs font-bold uppercase tracking-wider flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                Agrandir la vue témoin
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-[#014e93] bg-[#f0f7ff] px-2 py-0.5 rounded">Planning</span>
+                        <h4 class="text-lg font-black text-[#01396b] mt-1">Agenda Structuré par Salle</h4>
+                        <p class="text-xs text-[#64748b] mt-1">Grande Scène, Espace Masterclass et Salle B2B.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Lightbox Modale Alpine.js pour Zoom Haute Définition -->
+        <div x-show="lightboxOpen" 
+             x-cloak
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 z-[110] bg-[#01396b]/95 backdrop-blur-md flex items-center justify-center p-4 md:p-8"
+             @keydown.escape.window="lightboxOpen = false">
+            
+            <div class="relative max-w-5xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-[#014e93]"
+                 @click.away="lightboxOpen = false">
+                
+                <!-- En-tête Lightbox -->
+                <div class="bg-white px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                    <span class="font-bold text-[#01396b] text-sm md:text-base truncate mr-4" x-text="activeTitle"></span>
+                    <button type="button" 
+                            @click="lightboxOpen = false" 
+                            class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-[#01396b] flex items-center justify-center font-bold text-xl transition-colors">
+                        &times;
+                    </button>
+                </div>
+
+                <!-- Image Zoomée -->
+                <div class="max-h-[75vh] overflow-auto bg-slate-900 p-2 flex items-center justify-center">
+                    <img :src="activeImg" :alt="activeTitle" class="max-w-full max-h-[70vh] object-contain rounded-xl shadow-lg">
+                </div>
+
+                <!-- Bas de Modale -->
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-between items-center text-xs text-[#64748b]">
+                    <span>Capture d'écran témoin officielle haute résolution (1440x900)</span>
+                    <a :href="activeImg" target="_blank" download class="font-bold text-[#014e93] hover:underline flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Ouvrir en plein écran
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         7. SECTION PARTENAIRES & SPONSORS
          ========================================================================= -->
     <section id="partenaires" class="py-20 bg-white border-b border-[#e2e8f0]">
         <div class="max-w-[1180px] w-full mx-auto px-4 md:px-6 text-center">
