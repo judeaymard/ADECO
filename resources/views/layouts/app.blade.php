@@ -23,7 +23,7 @@
 
     @stack('styles')
 </head>
-<body class="bg-[#f8f5ed] text-[#01396b] font-['Montserrat',sans-serif] selection:bg-[#f2ba0d] selection:text-[#01396b] antialiased min-h-screen flex flex-col"
+<body class="bg-[#f8fafc] text-[#01396b] font-['Montserrat',sans-serif] selection:bg-[#014e93] selection:text-white antialiased min-h-screen flex flex-col"
       x-data="{ mobileMenuOpen: false }">
 
     <!-- Preloader immersif d'introduction (avec mémorisation de session) -->
@@ -36,24 +36,24 @@
         <div class="w-full max-w-md px-6 text-center">
             <!-- Logo SIMA Stylisé -->
             <div class="inline-flex items-center space-x-3 mb-8">
-                <div class="w-14 h-14 bg-[#f2ba0d] rounded-2xl shadow-[4px_4px_0px_#ffffff] flex items-center justify-center font-black text-2xl text-[#01396b]">
+                <div class="w-14 h-14 bg-white rounded-2xl shadow-lg flex items-center justify-center font-black text-2xl text-[#014e93]">
                     S
                 </div>
                 <div class="text-left">
-                    <span class="block text-3xl font-black tracking-tighter text-white">SIMA <span class="text-[#f2ba0d]">2026</span></span>
-                    <span class="block text-xs uppercase tracking-widest text-[#f8f5ed]/70 font-semibold">Salon de la Musique d'Abidjan</span>
+                    <span class="block text-3xl font-black tracking-tighter text-white">SIMA <span class="text-[#38bdf8]">2026</span></span>
+                    <span class="block text-xs uppercase tracking-widest text-[#f8fafc]/80 font-semibold">Salon de la Musique d'Abidjan</span>
                 </div>
             </div>
 
-            <!-- Barre de progression dorée -->
+            <!-- Barre de progression -->
             <div class="w-full bg-[#014e93] h-2.5 rounded-full overflow-hidden border border-white/10 p-0.5">
-                <div class="h-full bg-gradient-to-r from-[#f2ba0d] to-[#ffe58f] rounded-full transition-all duration-150 ease-out"
+                <div class="h-full bg-gradient-to-r from-[#38bdf8] to-white rounded-full transition-all duration-150 ease-out"
                      :style="`width: ${progress}%`"></div>
             </div>
 
             <!-- Pourcentage dynamique -->
             <div class="mt-4 flex justify-between items-center text-xs font-bold text-white/80">
-                <span class="uppercase tracking-widest text-[#f2ba0d]">Chargement de l'expérience</span>
+                <span class="uppercase tracking-widest text-[#38bdf8]">Chargement de l'expérience</span>
                 <span class="font-mono text-base text-white" x-text="`${progress}%`">0%</span>
             </div>
         </div>

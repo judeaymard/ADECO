@@ -6,10 +6,10 @@
 @section('content')
 
     <!-- En-tête Speakers -->
-    <section class="bg-gradient-to-b from-[#01396b] to-[#014e93] text-white py-16 md:py-24 border-b-4 border-[#f2ba0d]">
+    <section class="bg-gradient-to-b from-[#01396b] to-[#014e93] text-white py-16 md:py-24 border-b-4 border-[#014e93]">
         <div class="max-w-[1180px] w-full mx-auto px-4 md:px-6">
             <div class="max-w-3xl space-y-4">
-                <span class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#f2ba0d] text-[#01396b] font-black text-xs uppercase tracking-wider shadow-[3px_3px_0px_#ffffff]">
+                <span class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-white/10 text-white font-bold text-xs uppercase tracking-wider border border-white/20 shadow-sm">
                     EXPERTISE INTERNATIONALE
                 </span>
                 <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight">
@@ -23,22 +23,22 @@
     </section>
 
     <!-- Mosaïque des Speakers avec Recherche & Filtres -->
-    <section class="py-16 md:py-24 bg-[#f8f5ed]" x-data="{ search: '', filterCategory: 'all' }">
+    <section class="py-16 md:py-24 bg-[#f8fafc]" x-data="{ search: '', filterCategory: 'all' }">
         <div class="max-w-[1180px] w-full mx-auto px-4 md:px-6">
             
             <!-- Barre de Recherche -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-12 bg-white p-4 rounded-2xl border border-[#d9e0e6] shadow-sm">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-12 bg-white p-4 rounded-2xl border border-[#e2e8f0] shadow-sm">
                 <div class="w-full sm:w-96 relative">
                     <input type="text" 
                            x-model="search" 
                            placeholder="Rechercher un conférencier, un pays..." 
-                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d9e0e6] text-sm focus:outline-none focus:ring-2 focus:ring-[#f2ba0d]">
-                    <svg class="w-5 h-5 text-[#5f6d7c] absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#e2e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#014e93]">
+                    <svg class="w-5 h-5 text-[#64748b] absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
                 </div>
 
-                <div class="text-xs font-bold text-[#5f6d7c]">
+                <div class="text-xs font-bold text-[#64748b]">
                     Plus de 60 intervenants attendus à Abidjan
                 </div>
             </div>
@@ -69,20 +69,20 @@
                                  loading="lazy"
                                  class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
                             
-                            <div class="absolute top-3 right-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full text-xs font-bold text-[#01396b] shadow-sm flex items-center space-x-1.5">
+                            <div class="absolute top-3 right-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full text-xs font-bold text-[#01396b] shadow-sm flex items-center space-x-1.5 border border-slate-200">
                                 <span>{{ $spk['flag'] }}</span>
                                 <span>{{ $spk['country'] }}</span>
                             </div>
                         </div>
 
                         <div class="p-5 space-y-2">
-                            <span class="text-[10px] font-black uppercase tracking-wider text-[#014e93] bg-[#edf4fa] px-2 py-0.5 rounded">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-[#014e93] bg-[#f0f7ff] px-2 py-0.5 rounded">
                                 {{ $spk['field'] }}
                             </span>
                             <h3 class="text-lg font-black text-[#01396b] group-hover:text-[#014e93] transition-colors leading-snug">
                                 {{ $spk['name'] }}
                             </h3>
-                            <p class="text-xs text-[#5f6d7c] leading-relaxed">
+                            <p class="text-xs text-[#64748b] leading-relaxed">
                                 {{ $spk['role'] }}
                             </p>
                         </div>

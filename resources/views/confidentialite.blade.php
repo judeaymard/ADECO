@@ -6,7 +6,7 @@
 @section('content')
 
     <!-- En-tête -->
-    <section class="bg-gradient-to-b from-[#01396b] to-[#014e93] text-white py-12 md:py-16 border-b-4 border-[#f2ba0d]">
+    <section class="bg-gradient-to-b from-[#01396b] to-[#014e93] text-white py-12 md:py-16 border-b-4 border-[#014e93]">
         <div class="max-w-[1180px] w-full mx-auto px-4 md:px-6 text-center">
             <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
                 Politique de Confidentialité & Mentions Légales
@@ -18,12 +18,12 @@
     </section>
 
     <!-- Contenu Éditorial -->
-    <section class="py-16 md:py-24 bg-[#f8f5ed]">
+    <section class="py-16 md:py-24 bg-[#f8fafc]">
         <div class="max-w-3xl w-full mx-auto px-4">
             
-            <div class="bg-white rounded-3xl p-8 md:p-12 border border-[#d9e0e6] shadow-sm space-y-8 text-sm text-[#5f6d7c] leading-relaxed">
+            <div class="bg-white rounded-3xl p-8 md:p-12 border border-[#e2e8f0] shadow-sm space-y-8 text-sm text-[#64748b] leading-relaxed">
                 
-                <div class="p-4 bg-[#edf4fa] rounded-2xl border border-[#014e93]/15 text-[#01396b]">
+                <div class="p-4 bg-[#f0f7ff] rounded-2xl border border-[#014e93]/15 text-[#01396b]">
                     <div class="font-bold text-base mb-1">Protection et intégrité de vos données</div>
                     <p class="text-xs">Le Salon International de la Musique d'Abidjan s'engage formellement à ne jamais revendre vos informations personnelles ou professionnelles à des tiers non autorisés.</p>
                 </div>
@@ -62,7 +62,7 @@
                     </p>
                 </div>
 
-                <div class="pt-6 border-t border-[#d9e0e6] text-center text-xs text-[#5f6d7c]">
+                <div class="pt-6 border-t border-[#e2e8f0] text-center text-xs text-[#64748b]">
                     Dernière mise à jour : Novembre 2026 • SIMA 2026 Édition Abidjan
                 </div>
 

@@ -8,12 +8,12 @@
 @theme {
     --color-sima-blue: #014e93;
     --color-sima-blue-ink: #01396b;
-    --color-sima-yellow: #f2ba0d;
-    --color-sima-cream: #f8f5ed;
+    --color-sima-accent: #0284c7;
+    --color-sima-cream: #f8fafc;
     --color-sima-white: #ffffff;
-    --color-sima-muted: #5f6d7c;
-    --color-sima-line: #d9e0e6;
-    --color-sima-pastel: #edf4fa;
+    --color-sima-muted: #64748b;
+    --color-sima-line: #e2e8f0;
+    --color-sima-pastel: #f0f7ff;
     
     --font-sima: 'Montserrat', 'Gotham', system-ui, -apple-system, sans-serif;
     
@@ -21,21 +21,22 @@
     --radius-field: 10px;
     --radius-pill: 9999px;
     
-    --shadow-sima-offset: 7px 5px 0px #f2ba0d;
-    --shadow-sima-offset-sm: 4px 3px 0px #f2ba0d;
+    --shadow-sima-offset: 5px 5px 0px #01396b;
+    --shadow-sima-offset-sm: 3px 3px 0px #01396b;
+    --shadow-sima-card: 0 10px 30px -5px rgba(1, 57, 107, 0.08);
 }
 
 :root {
     --sima-blue: #014e93;
     --sima-blue-ink: #01396b;
-    --sima-yellow: #f2ba0d;
-    --sima-cream: #f8f5ed;
+    --sima-accent: #0284c7;
+    --sima-cream: #f8fafc;
     --sima-white: #ffffff;
-    --sima-muted: #5f6d7c;
-    --sima-line: #d9e0e6;
-    --sima-pastel: #edf4fa;
-    --sima-offset-shadow: 7px 5px 0px #f2ba0d;
-    --sima-offset-shadow-sm: 4px 3px 0px #f2ba0d;
+    --sima-muted: #64748b;
+    --sima-line: #e2e8f0;
+    --sima-pastel: #f0f7ff;
+    --sima-offset-shadow: 5px 5px 0px #01396b;
+    --sima-offset-shadow-sm: 3px 3px 0px #01396b;
     --sima-ease: cubic-bezier(.16, 1, .3, 1);
 }
 
@@ -48,7 +49,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Animations et transitions d'accentuation */
+/* Bouton Primaire (Bleu Roi & Blanc avec ombre subtile bleu nuit) */
 .sima-btn-primary {
     display: inline-flex;
     align-items: center;
@@ -61,20 +62,22 @@ body {
     border-radius: 9999px;
     background-color: var(--sima-blue);
     color: #ffffff;
-    border: 2px solid var(--sima-yellow);
-    box-shadow: var(--sima-offset-shadow);
-    transition: transform 0.25s var(--sima-ease), box-shadow 0.25s var(--sima-ease), background-color 0.2s ease;
+    border: 2px solid var(--sima-blue);
+    box-shadow: 0 4px 14px rgba(1, 78, 147, 0.25);
+    transition: all 0.25s var(--sima-ease);
     cursor: pointer;
     text-decoration: none;
 }
 
 .sima-btn-primary:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 3px 2px 0px #f2ba0d;
     background-color: var(--sima-blue-ink);
+    border-color: var(--sima-blue-ink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(1, 57, 107, 0.35);
 }
 
-.sima-btn-yellow {
+/* Bouton Secondaire / Inversé (Blanc sur fond sombre ou blanc bordé de bleu) */
+.sima-btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -84,20 +87,23 @@ body {
     letter-spacing: 0.05em;
     text-transform: uppercase;
     border-radius: 9999px;
-    background-color: var(--sima-yellow);
-    color: var(--sima-blue-ink);
-    border: 2px solid var(--sima-blue-ink);
-    box-shadow: 5px 4px 0px var(--sima-blue-ink);
-    transition: transform 0.25s var(--sima-ease), box-shadow 0.25s var(--sima-ease);
+    background-color: #ffffff;
+    color: var(--sima-blue);
+    border: 2px solid var(--sima-blue);
+    box-shadow: 0 4px 14px rgba(1, 57, 107, 0.12);
+    transition: all 0.25s var(--sima-ease);
     cursor: pointer;
     text-decoration: none;
 }
 
-.sima-btn-yellow:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0px var(--sima-blue-ink);
+.sima-btn-secondary:hover {
+    background-color: var(--sima-blue);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(1, 78, 147, 0.25);
 }
 
+/* Bouton Outline (Bordure blanche sur fond sombre) */
 .sima-btn-outline {
     display: inline-flex;
     align-items: center;
@@ -110,7 +116,7 @@ body {
     border-radius: 9999px;
     background-color: transparent;
     color: #ffffff;
-    border: 2px solid rgba(255, 255, 255, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.8);
     transition: all 0.25s ease;
     cursor: pointer;
     text-decoration: none;
@@ -118,10 +124,12 @@ body {
 
 .sima-btn-outline:hover {
     border-color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: #ffffff;
+    color: var(--sima-blue-ink);
+    transform: translateY(-2px);
 }
 
-/* Cartes interactives avec ombre décalée */
+/* Cartes interactives raffinées */
 .sima-card {
     background: #ffffff;
     border: 1px solid var(--sima-line);
@@ -131,19 +139,23 @@ body {
 
 .sima-card:hover {
     transform: translateY(-5px);
-    border-color: var(--sima-yellow);
-    box-shadow: var(--sima-offset-shadow);
+    border-color: var(--sima-blue);
+    box-shadow: 0 16px 36px rgba(1, 57, 107, 0.12);
 }
 
-/* Soulignement animé pour liens de navigation */
+/* Liens de navigation dans le Header Blanc */
 .sima-nav-link {
     position: relative;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.95rem;
-    color: #ffffff;
+    color: var(--sima-blue-ink);
     text-decoration: none;
     transition: color 0.2s ease;
     padding: 0.5rem 0;
+}
+
+.sima-nav-link:hover {
+    color: var(--sima-blue);
 }
 
 .sima-nav-link::after {
@@ -153,7 +165,7 @@ body {
     left: 0;
     width: 100%;
     height: 2px;
-    background-color: var(--sima-yellow);
+    background-color: var(--sima-blue);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.3s var(--sima-ease);
@@ -164,9 +176,10 @@ body {
     transform-origin: left;
 }
 
-/* Focus visible accessible */
+/* Focus accessible */
 :focus-visible {
-    outline: 3px solid var(--sima-yellow) !important;
+    outline: 3px solid var(--sima-blue) !important;
     outline-offset: 3px !important;
 }
+
 
