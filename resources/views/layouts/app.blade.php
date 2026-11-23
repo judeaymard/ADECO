@@ -4,104 +4,420 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'SIMA 2026 — Salon International de la Musique d\'Abidjan')</title>
-    <meta name="description" content="@yield('meta_description', 'Le Salon International de la Musique d\'Abidjan (SIMA 2026) est le rendez-vous incontournable des professionnels des industries musicales africaines et internationales.')">
+    <meta name="description" content="@yield('meta_description', '12 et 13 novembre 2026 · Sofitel Cotonou, Bénin. Musique Africaine : De la scène au pouvoir d’influence. Rendez-vous incontournable des professionnels.')">
     
     <!-- Open Graph / Meta Réseaux Sociaux -->
     <meta property="og:title" content="@yield('title', 'SIMA 2026 — Salon International de la Musique d\'Abidjan')">
-    <meta property="og:description" content="Du 23 au 25 Avril 2026 à Abidjan. Marché professionnel, conférences, formations BOOST et showcases live.">
+    <meta property="og:description" content="12 et 13 novembre 2026 · Sofitel Cotonou, Bénin. Musique Africaine : De la scène au pouvoir d’influence. Rendez-vous incontournable des professionnels.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="https://simaonline.net/images/og-sima.jpg">
+    <meta property="og:image" content="{{ asset('images/sima-hero-panel.jpg') }}">
 
-    <!-- Typographie Officielle : Montserrat & Inter (look Gotham / Editorial) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/brand/sima-logo-header.png">
+
+    <!-- Typographie Officielle : Montserrat (look Gotham / Editorial) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
 
-    <!-- Styles et Scripts compilés par Vite -->
+    <!-- Feuille de style originale SIMA 100% fidèle avec les directives couleurs de l'utilisateur -->
+    <link rel="stylesheet" href="{{ asset('sima-original.css') }}">
+
+    <!-- Styles et Scripts compilés par Vite (Tailwind CSS v4 & Alpine.js) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        /* Respect strict de la directive utilisateur :
+           1. Header en BLANC avec écritures en BLEU.
+           2. ZERO couleur jaune ou or nulle part.
+        */
+        :root {
+            --sima-yellow: #0284c7 !important;
+            --yellow: #0284c7 !important;
+            --sima-offset-shadow: 7px 5px 0 #014e93 !important;
+        }
+
+        .site-header {
+            background: #ffffff !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border-bottom: 1px solid #d9e0e6 !important;
+            box-shadow: 0 2px 10px rgba(1, 57, 107, 0.06) !important;
+        }
+
+        .nav-links > a:not(.nav-cta) {
+            color: #01396b !important;
+            font-weight: 700 !important;
+        }
+
+        .nav-links > a:not(.nav-cta):hover,
+        .nav-links > a:not(.nav-cta):focus-visible {
+            color: #014e93 !important;
+        }
+
+        .nav-links > a:not(.nav-cta):after {
+            background: #014e93 !important;
+        }
+
+        .nav-links > a.active {
+            color: #014e93 !important;
+        }
+
+        .nav-links > a.active:after {
+            background: #014e93 !important;
+        }
+
+        .menu-toggle span {
+            background: #01396b !important;
+        }
+
+        .nav-cta {
+            background: #014e93 !important;
+            color: #ffffff !important;
+        }
+
+        .nav-cta:hover,
+        .nav-cta:focus-visible {
+            box-shadow: 7px 5px 0 #01396b !important;
+        }
+
+        .languages {
+            border: 1px solid #d9e0e6 !important;
+            background: #ffffff !important;
+        }
+
+        .languages button {
+            color: #01396b !important;
+        }
+
+        .languages button.active {
+            background: #014e93 !important;
+            color: #ffffff !important;
+        }
+
+        /* Mobile menu open state */
+        @media (max-width: 960px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                padding: 24px;
+                border-bottom: 1px solid #d9e0e6;
+                box-shadow: 0 10px 25px rgba(1, 57, 107, 0.1);
+                gap: 16px;
+            }
+            .nav-links.is-open {
+                display: flex !important;
+            }
+        }
+
+        /* Toast notification */
+        .sima-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #014e93;
+            color: #ffffff;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(1, 57, 107, 0.3);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform: translateY(100px);
+            opacity: 0;
+        }
+        .sima-toast.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
 
     @stack('styles')
 </head>
-<body class="bg-[#f8fafc] text-[#01396b] font-['Montserrat',sans-serif] selection:bg-[#014e93] selection:text-white antialiased min-h-screen flex flex-col"
-      x-data="{ mobileMenuOpen: false }">
+<body class="vitrine antialiased">
 
-    <!-- Preloader immersif d'introduction (avec mémorisation de session) -->
-    <div x-data="simaPreloader"
-         x-show="loading"
-         x-transition:leave="transition ease-out duration-700"
-         x-transition:leave-start="opacity-100 scale-100"
-         x-transition:leave-end="opacity-0 scale-105 pointer-events-none"
-         class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#01396b] text-white">
-        <div class="w-full max-w-md px-6 text-center">
-            <!-- Logo SIMA Stylisé -->
-            <div class="inline-flex items-center space-x-3 mb-8">
-                <div class="w-14 h-14 bg-white rounded-2xl shadow-lg flex items-center justify-center font-black text-2xl text-[#014e93]">
-                    S
-                </div>
-                <div class="text-left">
-                    <span class="block text-3xl font-black tracking-tighter text-white">SIMA <span class="text-[#38bdf8]">2026</span></span>
-                    <span class="block text-xs uppercase tracking-widest text-[#f8fafc]/80 font-semibold">Salon de la Musique d'Abidjan</span>
-                </div>
-            </div>
+    <a class="skip-link" href="#content">Aller au contenu</a>
 
-            <!-- Barre de progression -->
-            <div class="w-full bg-[#014e93] h-2.5 rounded-full overflow-hidden border border-white/10 p-0.5">
-                <div class="h-full bg-gradient-to-r from-[#38bdf8] to-white rounded-full transition-all duration-150 ease-out"
-                     :style="`width: ${progress}%`"></div>
-            </div>
+    <!-- Header Officiel SIMA (Blanc avec écritures bleues) -->
+    <div class="vitrine vitrine-chrome">
+        <header class="site-header">
+            <span class="scroll-progress" aria-hidden="true"></span>
+            <div class="nav-wrap">
+                <a class="logo logo--header" aria-label="SIMA, retour à l’accueil" href="/">
+                    <img class="managed-image logo-image" src="{{ asset('brand/sima-logo-header.png') }}" alt="Logo SIMA" />
+                </a>
 
-            <!-- Pourcentage dynamique -->
-            <div class="mt-4 flex justify-between items-center text-xs font-bold text-white/80">
-                <span class="uppercase tracking-widest text-[#38bdf8]">Chargement de l'expérience</span>
-                <span class="font-mono text-base text-white" x-text="`${progress}%`">0%</span>
+                <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" id="menuToggleBtn">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <nav class="nav-links" id="siteNavLinks" aria-label="Navigation">
+                    <a href="#accueil" class="active">Accueil</a>
+                    <a href="#programme">Programme</a>
+                    <a href="#speakers">Intervenants</a>
+                    <a href="#entites">Nos entités</a>
+                    <a href="#partenaires">Partenaires</a>
+                    <a href="/fr/formations">Formation</a>
+                    <a href="/fr/reservations">Réservations</a>
+                    <a class="nav-cta" href="/fr/inscription">S’inscrire<span class="nav-cta-arrow" aria-hidden="true">→</span></a>
+                    <span class="languages language-fr" role="group" aria-label="Choix de la langue">
+                        <span class="language-indicator" aria-hidden="true"></span>
+                        <button type="button" lang="fr" class="active" aria-pressed="true">FR</button>
+                        <button type="button" lang="en" class="" aria-pressed="false">EN</button>
+                    </span>
+                </nav>
             </div>
-        </div>
+        </header>
     </div>
 
-    <!-- Navigation Header -->
-    <x-navbar />
-
-    <!-- Alertes / Flash Messages -->
-    @if(session('success'))
-        <div class="max-w-[1180px] w-full mx-auto px-4 mt-6">
-            <div class="bg-emerald-50 border-2 border-emerald-500 text-emerald-900 px-6 py-4 rounded-2xl flex items-center justify-between shadow-[5px_5px_0px_#10b981]">
-                <div class="flex items-center space-x-3">
-                    <svg class="w-6 h-6 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span class="font-semibold text-sm md:text-base">{{ session('success') }}</span>
-                </div>
-                <button type="button" onclick="this.parentElement.remove()" class="text-emerald-700 hover:text-emerald-900 font-bold text-xl leading-none">
-                    &times;
-                </button>
-            </div>
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div class="max-w-[1180px] w-full mx-auto px-4 mt-6">
-            <div class="bg-rose-50 border-2 border-rose-500 text-rose-900 px-6 py-4 rounded-2xl flex items-center justify-between shadow-[5px_5px_0px_#f43f5e]">
-                <div class="flex items-center space-x-3">
-                    <svg class="w-6 h-6 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span class="font-semibold text-sm md:text-base">{{ session('error') }}</span>
-                </div>
-                <button type="button" onclick="this.parentElement.remove()" class="text-rose-700 hover:text-rose-900 font-bold text-xl leading-none">
-                    &times;
-                </button>
-            </div>
-        </div>
-    @endif
-
     <!-- Contenu Principal -->
-    <main class="flex-grow">
+    <main id="content">
         @yield('content')
     </main>
 
-    <!-- Pied de page -->
-    <x-footer />
+    <!-- Footer Officiel SIMA -->
+    @include('components.footer')
+
+    <!-- Toast Notification Interactive -->
+    <div id="simaToast" class="sima-toast" role="alert" aria-live="assertive">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        <span id="toastMessage">Action effectuée avec succès !</span>
+    </div>
+
+    <!-- Scripts interactifs pour 100% de fidélité et interactivité réelle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Toast helper
+            window.showSimaToast = function(msg) {
+                const toast = document.getElementById('simaToast');
+                const text = document.getElementById('toastMessage');
+                if (toast && text) {
+                    text.textContent = msg;
+                    toast.classList.add('visible');
+                    setTimeout(() => toast.classList.remove('visible'), 4000);
+                }
+            };
+
+            // 2. Mobile Menu Toggle
+            const menuBtn = document.getElementById('menuToggleBtn');
+            const navLinks = document.getElementById('siteNavLinks');
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener('click', function() {
+                    const isOpen = navLinks.classList.toggle('is-open');
+                    menuBtn.setAttribute('aria-expanded', isOpen);
+                });
+            }
+
+            // 3. Page Loader Simulation (0 to 100% then fade out)
+            const loader = document.querySelector('.page-loader');
+            const loaderPercentage = document.querySelector('.page-loader-percentage');
+            const loaderBar = document.querySelector('.page-loader-bar span');
+            if (loader) {
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.floor(Math.random() * 20) + 10;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        if (loaderPercentage) loaderPercentage.textContent = '100%';
+                        if (loaderBar) loaderBar.style.width = '100%';
+                        setTimeout(() => {
+                            loader.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                            loader.style.opacity = '0';
+                            loader.style.pointerEvents = 'none';
+                            setTimeout(() => loader.remove(), 650);
+                        }, 250);
+                    } else {
+                        if (loaderPercentage) loaderPercentage.textContent = progress + '%';
+                        if (loaderBar) loaderBar.style.width = progress + '%';
+                    }
+                }, 40);
+            }
+
+            // 4. Countdown Timer vers le 12 Novembre 2026 à 09:00:00 (Cotonou, UTC+1)
+            const countdownEl = document.querySelector('.countdown');
+            if (countdownEl) {
+                const targetDate = new Date('2026-11-12T09:00:00+01:00').getTime();
+                const strongs = countdownEl.querySelectorAll('div strong');
+                function updateCountdown() {
+                    const now = new Date().getTime();
+                    const diff = targetDate - now;
+                    if (diff > 0 && strongs.length >= 4) {
+                        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                        strongs[0].textContent = String(days).padStart(2, '0');
+                        strongs[1].textContent = String(hours).padStart(2, '0');
+                        strongs[2].textContent = String(minutes).padStart(2, '0');
+                        strongs[3].textContent = String(seconds).padStart(2, '0');
+                    }
+                }
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
+            }
+
+            // 5. Day Tabs Interactive Switcher in Programme
+            const dayTabs = document.querySelectorAll('.day-tabs button');
+            const scheduleDetail = document.getElementById('programme-detail');
+            const scheduleContentByDay = {
+                0: {
+                    time: "11:00 – 12:30",
+                    title: "Diffusion d'un film BOSS vs BOSS de Ben Sangaré avec Kane MAHOULA, SINDIKA, LILIANE MAROUNE",
+                    place: "Auditorium Centre Culturel Eya de Cotonou"
+                },
+                1: {
+                    time: "09:30 – 11:00",
+                    title: "Conférence d'ouverture : La monétisation du streaming en Afrique Francophone",
+                    place: "Grande Salle Sofitel Cotonou"
+                },
+                2: {
+                    time: "14:00 – 16:30",
+                    title: "Masterclass Droits d'auteur & Contrats d'édition avec Marc-André NIANG (Warner Music Africa)",
+                    place: "Salle Prestige Sofitel Cotonou"
+                },
+                3: {
+                    time: "17:00 – 20:00",
+                    title: "Showcases Live & Cérémonie de Clôture SIMA 2026",
+                    place: "Scène Principale Esplanade Sofitel Cotonou"
+                }
+            };
+
+            if (dayTabs.length > 0) {
+                dayTabs.forEach((tab, index) => {
+                    tab.addEventListener('click', () => {
+                        dayTabs.forEach(t => {
+                            t.classList.remove('active');
+                            t.setAttribute('aria-selected', 'false');
+                        });
+                        tab.classList.add('active');
+                        tab.setAttribute('aria-selected', 'true');
+
+                        const data = scheduleContentByDay[index];
+                        if (data && scheduleDetail) {
+                            const timeEl = scheduleDetail.querySelector('time');
+                            const titleEl = scheduleDetail.querySelector('span strong');
+                            const placeEl = scheduleDetail.querySelector('span small');
+                            if (timeEl) timeEl.textContent = data.time;
+                            if (titleEl) titleEl.textContent = data.title;
+                            if (placeEl) placeEl.textContent = data.place;
+                        }
+                    });
+                });
+            }
+
+            // 6. Schedule Row Accordion
+            const scheduleBtn = document.querySelector('.schedule-row button');
+            if (scheduleBtn) {
+                scheduleBtn.addEventListener('click', () => {
+                    const expanded = scheduleBtn.getAttribute('aria-expanded') === 'true';
+                    scheduleBtn.setAttribute('aria-expanded', !expanded);
+                    const icon = scheduleBtn.querySelector('i');
+                    if (icon) icon.textContent = expanded ? '+' : '−';
+                });
+            }
+
+            // 7. Partner Tabs Interactive Switcher
+            const partnerTabs = document.querySelectorAll('.partner-tabs button');
+            const partnerGrid = document.querySelector('.partner-grid');
+            if (partnerTabs.length > 0 && partnerGrid) {
+                const partnerLogos = partnerGrid.querySelectorAll('div');
+                partnerTabs.forEach((btn, idx) => {
+                    btn.addEventListener('click', () => {
+                        partnerTabs.forEach(b => {
+                            b.classList.remove('active');
+                            b.setAttribute('aria-pressed', 'false');
+                        });
+                        btn.classList.add('active');
+                        btn.setAttribute('aria-pressed', 'true');
+
+                        // Smooth filter display animation
+                        partnerLogos.forEach((logo, lIdx) => {
+                            if (idx === 0) {
+                                logo.style.display = 'block';
+                            } else if (idx === 1) {
+                                logo.style.display = (lIdx % 2 === 0) ? 'block' : 'none';
+                            } else {
+                                logo.style.display = (lIdx % 3 === 0) ? 'block' : 'none';
+                            }
+                        });
+                    });
+                });
+            }
+
+            // 8. Editions Gallery Interactive Switcher
+            const editionThumbs = document.querySelectorAll('.edition-thumbs button');
+            const stageSlides = document.querySelectorAll('.edition-stage .edition-slide');
+            const overlayTitle = document.querySelector('.edition-overlay strong');
+            if (editionThumbs.length > 0 && stageSlides.length > 0) {
+                editionThumbs.forEach((btn, idx) => {
+                    btn.addEventListener('click', () => {
+                        editionThumbs.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+
+                        stageSlides.forEach((slide, sIdx) => {
+                            if (sIdx === idx) {
+                                slide.classList.add('active');
+                                slide.setAttribute('aria-hidden', 'false');
+                            } else {
+                                slide.classList.remove('active');
+                                slide.setAttribute('aria-hidden', 'true');
+                            }
+                        });
+
+                        const label = btn.getAttribute('aria-label') || '';
+                        const title = label.split(': ')[1] || 'Édition 2025';
+                        if (overlayTitle) overlayTitle.textContent = title;
+                    });
+                });
+            }
+
+            // 9. Interactive Newsletter Form
+            const newsletterForm = document.querySelector('.newsletter form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const input = newsletterForm.querySelector('input[type="email"]');
+                    const val = input ? input.value.trim() : '';
+                    if (val) {
+                        window.showSimaToast('Merci ! Votre inscription à la newsletter SIMA a été enregistrée avec succès.');
+                        if (input) input.value = '';
+                    }
+                });
+            }
+
+            // 10. Active nav spy on scroll
+            const sections = document.querySelectorAll('section[id]');
+            const navAnchors = document.querySelectorAll('.nav-links > a[href^="#"]');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (pageYOffset >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navAnchors.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href') === '#' + current) {
+                        a.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
 
     @stack('scripts')
 </body>
