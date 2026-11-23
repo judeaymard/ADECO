@@ -67,8 +67,8 @@
 
 .vitrine .nav-links > a:after {
   content: "" !important;
-  background: #014e93 !important;
-  height: 2.5px !important;
+  background: #f2ba0d !important;
+  height: 3px !important;
   border-radius: 99px !important;
   position: absolute !important;
   bottom: 0 !important;
@@ -78,11 +78,13 @@
   transform: scaleX(0) !important;
   transform-origin: center !important;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 1px 3px rgba(242, 186, 13, 0.35) !important;
 }
 
 .vitrine .nav-links > a:hover:after,
 .vitrine .nav-links > a:focus-visible:after,
 .vitrine .nav-links > a.active:after {
+  background: #f2ba0d !important;
   transform: scaleX(1) !important;
 }
 
