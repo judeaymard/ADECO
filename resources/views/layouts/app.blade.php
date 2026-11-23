@@ -167,7 +167,7 @@
             <span class="scroll-progress" aria-hidden="true"></span>
             <div class="nav-wrap">
                 <a class="logo logo--header" aria-label="Groupe ADECO, retour à l’accueil" href="/">
-                    <img class="managed-image logo-image" src="{{ asset('brand/sima-logo-header.png') }}" alt="Logo Groupe ADECO" style="height: 58px; width: auto; object-fit: contain;" />
+                    <img class="managed-image logo-image" src="{{ asset('brand/adeco-logo-cropped.png') }}" alt="Logo Groupe ADECO" style="height: 60px; width: auto; object-fit: contain;" />
                 </a>
 
                 <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" id="menuToggleBtn">
