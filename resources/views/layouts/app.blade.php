@@ -16,10 +16,10 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon">
     <link rel="apple-touch-icon" href="/brand/sima-logo-header.png">
 
-    <!-- Typographie Officielle : Montserrat (look Gotham / Editorial) -->
+    <!-- Typographies Officielles : Montserrat, Saira & Inter (Groupe ADECO) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Saira:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Feuille de style originale SIMA 100% fidèle avec les directives couleurs de l'utilisateur -->
     <link rel="stylesheet" href="{{ asset('sima-original.css') }}?v={{ file_exists(public_path('sima-original.css')) ? filemtime(public_path('sima-original.css')) : time() }}">
@@ -291,6 +291,328 @@
         .sima-toast.visible {
             transform: translateY(0);
             opacity: 1;
+        }
+
+        /* ========================================================
+           GROUPE ADECO — Hero Slider & Stats Banner 100% Fidèle
+           ======================================================== */
+        .adeco-hero-section {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background-color: #0b1727;
+        }
+
+        .adeco-hero-carousel {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            min-height: 600px;
+            overflow: hidden;
+        }
+
+        .adeco-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .adeco-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        .adeco-slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.04);
+            transition: transform 7s ease-out;
+        }
+
+        .adeco-slide.active .adeco-slide-img {
+            transform: scale(1);
+        }
+
+        .adeco-slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.52), rgba(1, 78, 147, 0.32));
+            z-index: 1;
+        }
+
+        .adeco-caption {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            padding: 20px 24px;
+        }
+
+        .adeco-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .adeco-title {
+            font-family: 'Saira', sans-serif !important;
+            font-size: 58px !important;
+            font-weight: 700 !important;
+            line-height: 1.18 !important;
+            color: #ffffff !important;
+            margin: 0 0 20px !important;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            letter-spacing: -0.01em;
+        }
+
+        .adeco-subtitle {
+            font-family: 'Inter', -apple-system, sans-serif !important;
+            font-size: 20px !important;
+            font-weight: 400 !important;
+            line-height: 1.6 !important;
+            color: rgba(255, 255, 255, 0.95) !important;
+            max-width: 720px;
+            margin: 0 auto 36px !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .adeco-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 10px !important;
+            background: linear-gradient(135deg, #1254a0 0%, #0a58ca 100%) !important;
+            color: #ffffff !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 18px !important;
+            font-weight: 600 !important;
+            padding: 16px 48px !important;
+            border-radius: 9999px !important;
+            text-decoration: none !important;
+            box-shadow: 0 4px 18px rgba(18, 84, 160, 0.45) !important;
+            transition: all 0.3s ease !important;
+            cursor: pointer !important;
+        }
+
+        .adeco-btn:hover {
+            background: linear-gradient(135deg, #01396b 0%, #014e93 100%) !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 24px rgba(1, 78, 147, 0.55) !important;
+            color: #ffffff !important;
+        }
+
+        /* Indicators */
+        .adeco-indicators {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .adeco-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .adeco-dot.active {
+            width: 40px;
+            border-radius: 6px;
+            background-color: #014e93;
+            box-shadow: 0 0 10px rgba(1, 78, 147, 0.6);
+        }
+
+        /* Prev / Next controls */
+        .adeco-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .adeco-control:hover {
+            background-color: #014e93;
+            border-color: #014e93;
+            transform: translateY(-50%) scale(1.08);
+            opacity: 1;
+        }
+
+        .adeco-control-prev {
+            left: 24px;
+        }
+
+        .adeco-control-next {
+            right: 24px;
+        }
+
+        /* Stats Banner sous le carousel */
+        .adeco-stats-banner {
+            background: linear-gradient(135deg, #014e93 0%, #01396b 100%);
+            padding: 24px 0;
+            width: 100%;
+            position: relative;
+            z-index: 5;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .adeco-stats-container {
+            width: min(1200px, 100% - 48px);
+            margin: 0 auto;
+        }
+
+        .adeco-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .adeco-stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 14px;
+            padding: 16px 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .adeco-stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            background: #ffffff;
+        }
+
+        .adeco-stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(1, 78, 147, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #014e93;
+        }
+
+        .adeco-stat-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .adeco-stat-number {
+            font-family: 'Saira', sans-serif !important;
+            font-size: 26px !important;
+            font-weight: 700 !important;
+            line-height: 1.1 !important;
+            color: #014e93 !important;
+            margin: 0 !important;
+        }
+
+        .adeco-stat-label {
+            font-family: 'Inter', -apple-system, sans-serif !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
+            color: #6c757d !important;
+            margin: 3px 0 0 !important;
+            line-height: 1.2 !important;
+        }
+
+        /* Responsive breakpoints */
+        @media (max-width: 980px) {
+            .adeco-hero-carousel {
+                height: 480px;
+                min-height: 480px;
+            }
+            .adeco-title {
+                font-size: 34px !important;
+            }
+            .adeco-subtitle {
+                font-size: 16px !important;
+                margin-bottom: 24px !important;
+            }
+            .adeco-btn {
+                padding: 12px 30px !important;
+                font-size: 16px !important;
+            }
+            .adeco-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .adeco-control {
+                width: 42px;
+                height: 42px;
+            }
+            .adeco-control-prev {
+                left: 12px;
+            }
+            .adeco-control-next {
+                right: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .adeco-hero-carousel {
+                height: 420px;
+                min-height: 420px;
+            }
+            .adeco-title {
+                font-size: 26px !important;
+            }
+            .adeco-subtitle {
+                font-size: 14px !important;
+            }
+            .adeco-stat-card {
+                padding: 12px 14px;
+                gap: 10px;
+            }
+            .adeco-stat-icon {
+                width: 36px;
+                height: 36px;
+            }
+            .adeco-stat-number {
+                font-size: 20px !important;
+            }
+            .adeco-stat-label {
+                font-size: 11px !important;
+            }
         }
     </style>
 
@@ -605,6 +927,83 @@
                     }
                 });
             });
+
+            // 11. Groupe ADECO Hero Slider Controller
+            const heroSlider = document.getElementById('adecoHeroSlider');
+            if (heroSlider) {
+                const slides = heroSlider.querySelectorAll('.adeco-slide');
+                const dots = heroSlider.querySelectorAll('.adeco-dot');
+                const prevBtn = heroSlider.querySelector('.adeco-control-prev');
+                const nextBtn = heroSlider.querySelector('.adeco-control-next');
+                let currentIndex = 0;
+                let autoPlayTimer = null;
+                const total = slides.length;
+
+                function showSlide(index) {
+                    currentIndex = (index + total) % total;
+                    slides.forEach((slide, idx) => {
+                        slide.classList.toggle('active', idx === currentIndex);
+                    });
+                    dots.forEach((dot, idx) => {
+                        dot.classList.toggle('active', idx === currentIndex);
+                        dot.setAttribute('aria-current', idx === currentIndex ? 'true' : 'false');
+                    });
+                }
+
+                function nextSlide() {
+                    showSlide(currentIndex + 1);
+                }
+
+                function prevSlide() {
+                    showSlide(currentIndex - 1);
+                }
+
+                function startAutoPlay() {
+                    stopAutoPlay();
+                    autoPlayTimer = setInterval(nextSlide, 6000);
+                }
+
+                function stopAutoPlay() {
+                    if (autoPlayTimer) {
+                        clearInterval(autoPlayTimer);
+                        autoPlayTimer = null;
+                    }
+                }
+
+                if (prevBtn) prevBtn.addEventListener('click', (e) => { e.preventDefault(); prevSlide(); startAutoPlay(); });
+                if (nextBtn) nextBtn.addEventListener('click', (e) => { e.preventDefault(); nextSlide(); startAutoPlay(); });
+
+                dots.forEach((dot, idx) => {
+                    dot.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        showSlide(idx);
+                        startAutoPlay();
+                    });
+                });
+
+                heroSlider.addEventListener('mouseenter', stopAutoPlay);
+                heroSlider.addEventListener('mouseleave', startAutoPlay);
+
+                // Support Swipe tactile mobile
+                let touchStartX = 0;
+                let touchEndX = 0;
+                heroSlider.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+
+                heroSlider.addEventListener('touchend', (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    if (touchStartX - touchEndX > 50) {
+                        nextSlide();
+                        startAutoPlay();
+                    } else if (touchEndX - touchStartX > 50) {
+                        prevSlide();
+                        startAutoPlay();
+                    }
+                }, { passive: true });
+
+                startAutoPlay();
+            }
         });
     </script>
 
