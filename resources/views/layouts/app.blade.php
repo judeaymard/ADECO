@@ -109,22 +109,56 @@
             color: #ffffff !important;
         }
 
-        /* Mobile menu open state */
-        @media (max-width: 960px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 76px;
-                left: 0;
-                right: 0;
-                background: #ffffff;
-                padding: 24px;
-                border-bottom: 1px solid #d9e0e6;
-                box-shadow: 0 10px 25px rgba(1, 57, 107, 0.1);
-                gap: 16px;
+        /* Centrage absolu et parfait des menus du header sur grand écran */
+        @media (min-width: 981px) {
+            .nav-wrap {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                position: relative !important;
+                width: min(1180px, 100% - 48px) !important;
+                height: 76px !important;
+                margin: auto !important;
             }
-            .nav-links.is-open {
+
+            .nav-links {
+                position: absolute !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 32px !important;
+                text-transform: none !important;
+                font-size: 15px !important;
+                margin: 0 !important;
+            }
+        }
+
+        /* Mobile menu open state */
+        @media (max-width: 980px) {
+            .nav-wrap {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+            }
+            .nav-links {
+                display: none !important;
+                flex-direction: column !important;
+                position: absolute !important;
+                top: 76px !important;
+                left: 0 !important;
+                right: 0 !important;
+                background: #ffffff !important;
+                padding: 24px !important;
+                border-bottom: 1px solid #d9e0e6 !important;
+                box-shadow: 0 10px 25px rgba(1, 57, 107, 0.1) !important;
+                gap: 16px !important;
+                text-align: center !important;
+                align-items: center !important;
+            }
+            .nav-links.is-open,
+            .nav-links.open {
                 display: flex !important;
             }
         }
@@ -170,10 +204,7 @@
                     <img class="managed-image logo-image" src="{{ asset('brand/adeco-logo-cropped.png') }}" alt="Logo Groupe ADECO" style="height: 60px; width: auto; object-fit: contain;" />
                 </a>
 
-                <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" id="menuToggleBtn">
-                    <span></span><span></span><span></span>
-                </button>
-
+                <!-- Menus de navigation centrés -->
                 <nav class="nav-links" id="siteNavLinks" aria-label="Navigation">
                     <a href="#accueil" class="active">Accueil</a>
                     <a href="#apropos">À propos</a>
@@ -181,13 +212,19 @@
                     <a href="#speakers">Actualités</a>
                     <a href="#editions">Médiathèque</a>
                     <a href="#contact">Contact</a>
-                    <a class="nav-cta" href="/fr/inscription">S’inscrire<span class="nav-cta-arrow" aria-hidden="true">→</span></a>
+                </nav>
+
+                <div class="nav-actions" style="display: flex; align-items: center; gap: 14px;">
                     <span class="languages language-fr" role="group" aria-label="Choix de la langue">
                         <span class="language-indicator" aria-hidden="true"></span>
                         <button type="button" lang="fr" class="active" aria-pressed="true">FR</button>
                         <button type="button" lang="en" class="" aria-pressed="false">EN</button>
                     </span>
-                </nav>
+
+                    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" id="menuToggleBtn">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
             </div>
         </header>
     </div>
@@ -228,7 +265,15 @@
             if (menuBtn && navLinks) {
                 menuBtn.addEventListener('click', function() {
                     const isOpen = navLinks.classList.toggle('is-open');
+                    navLinks.classList.toggle('open', isOpen);
                     menuBtn.setAttribute('aria-expanded', isOpen);
+                });
+                navLinks.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('is-open');
+                        navLinks.classList.remove('open');
+                        menuBtn.setAttribute('aria-expanded', 'false');
+                    });
                 });
             }
 
