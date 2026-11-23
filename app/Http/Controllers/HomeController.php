@@ -8,230 +8,140 @@ class HomeController extends Controller
 {
     public function index()
     {
+        // 3 Piliers Officiels
         $pillars = [
             [
                 'id' => '01',
-                'title' => 'Marché Professionnel',
-                'description' => 'Un espace commercial international dédié aux rencontres B2B, stands de labels, distributeurs numériques, tourneurs et éditeurs musicaux.',
-                'link' => route('programme'),
-                'link_text' => 'Explorer le marché'
+                'title' => 'Connecter',
+                'description' => 'Mettre en relation artistes, producteurs et décideurs.',
+                'link' => '#speakers',
+                'link_text' => 'Découvrir le réseau'
             ],
             [
                 'id' => '02',
-                'title' => 'Conférences & Panels',
-                'description' => 'Des débats stratégiques animés par des leaders mondiaux de l\'industrie sur le streaming, les droits d\'auteur, l\'IA et le touring en Afrique.',
-                'link' => route('programme'),
-                'link_text' => 'Voir les thématiques'
+                'title' => 'Accélérer',
+                'description' => 'Donner de la vitesse aux projets et aux talents.',
+                'link' => '#programme',
+                'link_text' => 'Voir les opportunités'
             ],
             [
                 'id' => '03',
-                'title' => 'Formations & Ateliers',
-                'description' => 'Le programme BOOST by SIMA propose des masterclasses certifiantes pour perfectionner vos compétences techniques, juridiques et managériales.',
-                'link' => route('formations'),
-                'link_text' => 'Découvrir les ateliers'
+                'title' => 'Transformer',
+                'description' => 'Bâtir une industrie musicale africaine solide et influente.',
+                'link' => '#entites',
+                'link_text' => 'Comprendre notre vision'
             ],
         ];
 
+        // 8 Speakers Officiels extraits du site original avec images haute fidélité
         $speakers = [
             [
-                'name' => 'Salif Traoré (A\'Salfo)',
-                'role' => 'Directeur Général, Gaou Productions / Commissaire Général du FEMUA',
+                'id' => '01',
+                'name' => 'HIRO',
+                'role' => 'Artiste / Producteur',
+                'country' => 'RDC / France',
+                'avatar' => 'https://ik.imagekit.io/hd7ierhag/sima/speakers/IMG_7592_Vnf6nYBup.webp'
+            ],
+            [
+                'id' => '02',
+                'name' => 'Lionel Talon',
+                'role' => 'Promoteur Centre Communautaire EYA · WELOVEEYA Festival · Président Fondation EYA · Dir. EYA Record Limited',
+                'country' => 'Bénin',
+                'avatar' => 'https://ik.imagekit.io/hd7ierhag/sima/speakers/WhatsApp-Image-2026-11-09-at-09.44.42_SnNLg2X-e.webp'
+            ],
+            [
+                'id' => '03',
+                'name' => 'Marc-André NIANG',
+                'role' => 'Directeur Général · Warner Music Africa',
+                'country' => 'Afrique de l\'Ouest',
+                'avatar' => 'https://ik.imagekit.io/hd7ierhag/sima/speakers/marc-andre_LLmUBJW9n.webp'
+            ],
+            [
+                'id' => '04',
+                'name' => 'Pit Baccardi',
+                'role' => 'Co-fondateur du SIMA · Artiste interprète · Producteur',
+                'country' => 'Cameroun / France',
+                'avatar' => 'https://ik.imagekit.io/hd7ierhag/sima/speakers/WhatsApp-Image-2026-10-30-at-13.53.15_pH1Ep9W8W.webp'
+            ],
+            [
+                'id' => '05',
+                'name' => 'Salif TRAORÉ (A\'Salfo)',
+                'role' => 'PDG de GAOU Productions · Commissaire Général du FEMUA',
                 'country' => 'Côte d\'Ivoire',
-                'flag' => '🇨🇮',
-                'topic' => 'Industries Créatives & Développement',
-                'avatar' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80'
+                'avatar' => 'https://ik.imagekit.io/hd7ierhag/sima/speakers/WhatsApp-Image-2026-10-28-at-14.32.43.jpeg_dTKKw6dhQ.webp'
             ],
             [
-                'name' => 'David Monsoh',
-                'role' => 'Fondateur, Obouo Music & BBlack Africa',
-                'country' => 'France / Côte d\'Ivoire',
-                'flag' => '🇨🇮',
-                'topic' => 'Production & Stratégie Internationale',
-                'avatar' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80'
-            ],
-            [
-                'name' => 'Franck-Alcide Kacou',
-                'role' => 'Directeur Général, Universal Music Africa',
+                'id' => '06',
+                'name' => 'Suspect 95',
+                'role' => 'Artiste interprète & Auteur',
                 'country' => 'Côte d\'Ivoire',
-                'flag' => '🇨🇮',
-                'topic' => 'Distribution & Streaming Mondial',
-                'avatar' => 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=80'
+                'avatar' => 'https://ik.imagekit.io/hd7ierhag/sima/speakers/EG-sus__fd4sbWLQ.webp'
             ],
             [
-                'name' => 'Paola Audrey Ndengue',
-                'role' => 'Entrepreneure Média, Co-fondatrice Fashizblack',
-                'country' => 'Cameroun / Côte d\'Ivoire',
-                'flag' => '🇨🇲',
-                'topic' => 'Branding, Image & Monétisation',
-                'avatar' => 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80'
+                'id' => '07',
+                'name' => 'TIAKOLA',
+                'role' => 'Artiste interprète & Compositeur',
+                'country' => 'Congo / France',
+                'avatar' => 'https://ik.imagekit.io/hd7ierhag/sima/speakers/Copy-of-04B_HAcfTPLPz.webp'
             ],
             [
-                'name' => 'Efe Omorogbe',
-                'role' => 'CEO, Now Muzik / Hypertek Digital',
-                'country' => 'Nigéria',
-                'flag' => '🇳🇬',
-                'topic' => 'Afrobeats & Dynamiques Internationales',
-                'avatar' => 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&auto=format&fit=crop&q=80'
-            ],
-            [
-                'name' => 'Binetou Sylla',
-                'role' => 'Productrice & Directrice, Syllart Records',
-                'country' => 'Sénégal / France',
-                'flag' => '🇸🇳',
-                'topic' => 'Patrimoine Musical & Droits Voisins',
-                'avatar' => 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&auto=format&fit=crop&q=80'
-            ],
-            [
-                'name' => 'Eric Kouam',
-                'role' => 'Co-fondateur, Empire Company',
-                'country' => 'Cameroun',
-                'flag' => '🇨🇲',
-                'topic' => 'Découverte de Talents & Publishing',
-                'avatar' => 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=500&auto=format&fit=crop&q=80'
-            ],
-            [
-                'name' => 'José Da Silva',
-                'role' => 'Fondateur, Lusafrica Music',
-                'country' => 'Cap-Vert / France',
-                'flag' => '🇨🇻',
-                'topic' => 'Touring Global & Export Africain',
-                'avatar' => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&auto=format&fit=crop&q=80'
+                'id' => '08',
+                'name' => 'AL SOUARE',
+                'role' => 'Journaliste culturel · Gérant de l\'agence NORD-SUD COMMUNICATION',
+                'country' => 'Guinée / International',
+                'avatar' => 'https://ik.imagekit.io/hd7ierhag/sima/speakers/Al-souare-Journaliste-culturel-Ge-rant-de-l-agence-NORD-SUD-COMMUNICATION__xoVV4agkS.webp'
             ],
         ];
 
+        // Stats officielles exactes
         $stats = [
-            ['value' => '5 000+', 'label' => 'Participants Attendus', 'icon' => 'users'],
-            ['value' => '25+', 'label' => 'Pays Représentés', 'icon' => 'globe'],
-            ['value' => '60+', 'label' => 'Speakers Internationaux', 'icon' => 'microphone'],
-            ['value' => '30+', 'label' => 'Sessions & Masterclasses', 'icon' => 'academic-cap'],
+            ['value' => '+10 000', 'label' => 'Participants'],
+            ['value' => '+300', 'label' => 'Experts'],
+            ['value' => '+200', 'label' => 'Partenaires'],
+            ['value' => '+50', 'label' => 'Pays'],
         ];
 
+        // 4 Entités Officielles
         $entities = [
             [
-                'name' => 'SIMA Expo',
-                'badge' => 'Marché B2B',
-                'desc' => 'Le salon professionnel avec plus de 80 stands d\'exposition, espaces networking et rendez-vous d\'affaires one-to-one.'
+                'id' => '01',
+                'name' => 'Fondation SIMA',
+                'badge' => 'Transmission',
+                'desc' => 'Agir pour la transmission et l’inclusion.'
             ],
             [
-                'name' => 'SIMA Boost',
-                'badge' => 'Académie & Ateliers',
-                'desc' => 'Le volet formation accélérée dispensé par des experts certifiés pour professionnaliser la chaîne de valeur musicale.'
+                'id' => '02',
+                'name' => 'Salon SIMA',
+                'badge' => 'Le Marché',
+                'desc' => 'Le rendez-vous de l’industrie musicale.'
             ],
             [
-                'name' => 'SIMA Live',
-                'badge' => 'Showcases & Concerts',
-                'desc' => 'La vitrine scénique où les talents émergents et confirmés d\'Afrique se produisent devant programmateurs et labels.'
+                'id' => '03',
+                'name' => 'Boost by SIMA',
+                'badge' => 'Académie',
+                'desc' => 'Former et accélérer les talents.'
             ],
             [
-                'name' => 'SIMA Pro',
-                'badge' => 'Réseautage & Pitchs',
-                'desc' => 'Plateforme d\'échange privilégiée pour investisseurs, banques, institutions publiques et fonds de développement culturel.'
+                'id' => '04',
+                'name' => 'Boost Event',
+                'badge' => 'Expériences',
+                'desc' => 'Créer des expériences qui rassemblent.'
             ],
         ];
 
-        $scheduleDays = [
-            'jeudi' => [
-                'date' => 'Jeudi 23 Avril 2026',
-                'sessions' => [
-                    [
-                        'time' => '09h00 - 10h30',
-                        'room' => 'Grande Scène',
-                        'tag' => 'Cérémonie & Plénière',
-                        'title' => 'Ouverture officielle & Plénière d\'orientation : L\'Afrique, nouvel épicentre musical mondial',
-                        'speakers' => 'Salif Traoré (A\'Salfo), Franck-Alcide Kacou'
-                    ],
-                    [
-                        'time' => '11h00 - 12h30',
-                        'room' => 'Salle B2B',
-                        'tag' => 'Conférence',
-                        'title' => 'Monétisation digitale & streaming : Quels modèles équitables pour les créateurs africains ?',
-                        'speakers' => 'David Monsoh, Efe Omorogbe'
-                    ],
-                    [
-                        'time' => '14h00 - 16h30',
-                        'room' => 'Espace Masterclass',
-                        'tag' => 'Formation BOOST',
-                        'title' => 'Publishing, contrats d\'édition et synchronisation pour le cinéma et le gaming',
-                        'speakers' => 'Binetou Sylla, Paola Audrey Ndengue'
-                    ],
-                    [
-                        'time' => '17h00 - 19h00',
-                        'room' => 'Lounge B2B',
-                        'tag' => 'Networking',
-                        'title' => 'Cocktail de bienvenue & Pitchs de labels indépendants',
-                        'speakers' => 'Délégations internationales'
-                    ],
-                ]
-            ],
-            'vendredi' => [
-                'date' => 'Vendredi 24 Avril 2026',
-                'sessions' => [
-                    [
-                        'time' => '09h30 - 11h00',
-                        'room' => 'Grande Scène',
-                        'tag' => 'Panel Stratégique',
-                        'title' => 'Touring et spectacle vivant en Afrique : Défis d\'infrastructures et billetterie digitale',
-                        'speakers' => 'José Da Silva, Eric Kouam'
-                    ],
-                    [
-                        'time' => '11h30 - 13h00',
-                        'room' => 'Salle B2B',
-                        'tag' => 'Innovation',
-                        'title' => 'Intelligence Artificielle et Création Sonore : Menace ou accélérateur de créativité ?',
-                        'speakers' => 'Franck-Alcide Kacou, Experts Tech'
-                    ],
-                    [
-                        'time' => '14h30 - 17h00',
-                        'room' => 'Espace Masterclass',
-                        'tag' => 'Atelier Technique',
-                        'title' => 'Mixage et mastering aux standards internationaux pour le streaming',
-                        'speakers' => 'Ingénieurs du son certifiés'
-                    ],
-                    [
-                        'time' => '18h30 - 22h00',
-                        'room' => 'Scène Extérieure',
-                        'tag' => 'SIMA Live',
-                        'title' => 'Showcases Officiels SIMA 2026 (8 artistes émergents en live)',
-                        'speakers' => 'Sélection SIMA Live'
-                    ],
-                ]
-            ],
-            'samedi' => [
-                'date' => 'Samedi 25 Avril 2026',
-                'sessions' => [
-                    [
-                        'time' => '10h00 - 12h00',
-                        'room' => 'Grande Scène',
-                        'tag' => 'Table Ronde Finance',
-                        'title' => 'Financements bancaires et fonds d\'investissement dans les industries culturelles',
-                        'speakers' => 'Représentants BAD, Banques partenaires'
-                    ],
-                    [
-                        'time' => '14h00 - 16h00',
-                        'room' => 'Espace Masterclass',
-                        'tag' => 'Remise Certificats',
-                        'title' => 'Restitution des ateliers BOOST & Remise des certifications professionnelles',
-                        'speakers' => 'Formateurs BOOST by SIMA'
-                    ],
-                    [
-                        'time' => '16h30 - 18h00',
-                        'room' => 'Grande Scène',
-                        'tag' => 'Clôture',
-                        'title' => 'Cérémonie de clôture et publication de la feuille de route SIMA 2027',
-                        'speakers' => 'Comité d\'Organisation SIMA'
-                    ],
-                    [
-                        'time' => '20h00 - 23h30',
-                        'room' => 'Palais de la Culture',
-                        'tag' => 'Gala & Concert',
-                        'title' => 'Soirée de Gala SIMA 2026 & Concert de prestige',
-                        'speakers' => 'Headliners Africains'
-                    ],
-                ]
-            ]
+        // Partenaires avec logos officiels ImageKit
+        $partners = [
+            ['name' => 'AGER ALIMENT', 'logo' => 'https://ik.imagekit.io/hd7ierhag/sima/partners/Artboard-11-copy-25_A4s2s7pQuN.webp'],
+            ['name' => 'AMBASSADE DE FRANCE', 'logo' => 'https://ik.imagekit.io/hd7ierhag/sima/partners/Artboard-11-copy_ZTlhuMzZi.webp'],
+            ['name' => 'BÉNIN', 'logo' => 'https://ik.imagekit.io/hd7ierhag/sima/partners/Artboard-11-copy-27_8ToGa0RUBi.webp'],
+            ['name' => 'BOAD', 'logo' => 'https://ik.imagekit.io/hd7ierhag/sima/partners/Artboard-11-copy-11_508wZvlR8.webp'],
+            ['name' => 'BUBEDRA', 'logo' => 'https://ik.imagekit.io/hd7ierhag/sima/partners/logoBubedra_ejYNy2gpS.webp'],
+            ['name' => 'CASTEL BEER', 'logo' => 'https://ik.imagekit.io/hd7ierhag/sima/partners/Artboard-11-copy-20_taUIBQ561.webp'],
+            ['name' => 'CELTIS', 'logo' => 'https://ik.imagekit.io/hd7ierhag/sima/partners/Artboard-11-copy-26_aD3K97bFD.webp'],
         ];
 
-        return view('home', compact('pillars', 'speakers', 'stats', 'entities', 'scheduleDays'));
+        return view('home', compact('pillars', 'speakers', 'stats', 'entities', 'partners'));
     }
 }
+
 
