@@ -333,12 +333,12 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            transform: scale(1.04);
-            transition: transform 7s ease-out;
+            transform: scale(1);
+            transition: transform 6.5s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         .adeco-slide.active .adeco-slide-img {
-            transform: scale(1);
+            transform: scale(1.06);
         }
 
         .adeco-slide::after {
@@ -504,20 +504,42 @@
         }
 
         .adeco-stat-card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 14px;
-            padding: 16px 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            padding: 18px 22px;
+            box-shadow: 0 10px 25px -5px rgba(1, 57, 107, 0.16), 0 8px 10px -6px rgba(1, 57, 107, 0.1);
             display: flex;
             align-items: center;
             gap: 14px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background 0.3s ease;
+        }
+
+        .adeco-stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transition: left 0.7s ease;
+            pointer-events: none;
+        }
+
+        .adeco-stat-card:hover::before {
+            left: 100%;
         }
 
         .adeco-stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 16px 32px rgba(1, 57, 107, 0.28);
             background: #ffffff;
+            border-color: #ffffff;
         }
 
         .adeco-stat-icon {
@@ -614,11 +636,160 @@
                 font-size: 11px !important;
             }
         }
+
+        /* ========================================================
+           AMÉLIORATIONS ÉLÉGANCE, DÉGRADÉS & ACCENTS DORÉS
+           ======================================================== */
+
+        /* Touches Dorées Prestige (#f2ba0d) */
+        .vitrine .eyebrow.pill {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            background: rgba(242, 186, 13, 0.12) !important;
+            color: #b8860b !important;
+            border: 1px solid rgba(242, 186, 13, 0.35) !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.05em !important;
+            padding: 5px 16px !important;
+            border-radius: 9999px !important;
+            box-shadow: 0 2px 6px rgba(242, 186, 13, 0.12) !important;
+        }
+
+        /* Finitions Typographiques H2 Saira & Espacement des Sections */
+        .section {
+            padding: 95px 0 !important;
+        }
+
+        .section h2, .center-heading h2, .section-intro h2 {
+            font-family: 'Saira', sans-serif !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.015em !important;
+            color: #01396b !important;
+        }
+
+        /* Dégradés Subtils et Alternance des Sections */
+        #apropos {
+            background: #ffffff !important;
+        }
+
+        #programme {
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
+        }
+
+        #speakers {
+            background: #ffffff !important;
+        }
+
+        #impact {
+            background: linear-gradient(135deg, #01396b 0%, #014e93 100%) !important;
+        }
+
+        #entites {
+            background: #f8fafc !important;
+        }
+
+        #partenaires {
+            background: #ffffff !important;
+        }
+
+        #editions {
+            background: linear-gradient(180deg, #012b52 0%, #01396b 100%) !important;
+        }
+
+        /* Barre de Progression de Lecture Haute Précision */
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3.5px;
+            width: 0%;
+            background: linear-gradient(90deg, #014e93 0%, #0284c7 60%, #f2ba0d 100%);
+            z-index: 10002;
+            transition: width 0.08s ease-out;
+            box-shadow: 0 1px 6px rgba(242, 186, 13, 0.45);
+            pointer-events: none;
+        }
+
+        /* Bouton d'Action Rapide Discret (Flottant) */
+        .floating-quick-action {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        .floating-quick-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #014e93 0%, #01396b 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(1, 78, 147, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-quick-tooltip {
+            background: #ffffff;
+            color: #01396b;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            box-shadow: 0 4px 18px rgba(1, 57, 107, 0.12);
+            border: 1px solid rgba(1, 57, 107, 0.1);
+            opacity: 0;
+            transform: translateX(12px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .floating-quick-action:hover .floating-quick-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .floating-quick-action:hover .floating-quick-icon {
+            transform: scale(1.08) rotate(4deg);
+            background: linear-gradient(135deg, #1254a0 0%, #014e93 100%);
+            box-shadow: 0 12px 30px rgba(1, 78, 147, 0.45);
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 0 !important;
+            }
+            .floating-quick-action {
+                bottom: 20px;
+                right: 20px;
+            }
+            .floating-quick-icon {
+                width: 48px;
+                height: 48px;
+            }
+            .floating-quick-tooltip {
+                display: none;
+            }
+        }
     </style>
 
     @stack('styles')
 </head>
 <body class="vitrine antialiased">
+
+    <!-- Barre de Progression de Lecture Haute Précision -->
+    <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
 
     <a class="skip-link" href="#content">Aller au contenu</a>
 
@@ -660,6 +831,16 @@
     <main id="content">
         @yield('content')
     </main>
+
+    <!-- Bouton d'action rapide discret (Flottant) -->
+    <a href="#contact" class="floating-quick-action" aria-label="Contacter le Groupe ADECO" id="floatingContactBtn">
+        <span class="floating-quick-tooltip">Nous contacter</span>
+        <div class="floating-quick-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </div>
+    </a>
 
     <!-- Footer Officiel SIMA -->
     @include('components.footer')
@@ -1003,6 +1184,56 @@
                 }, { passive: true });
 
                 startAutoPlay();
+            }
+
+            // 12. Counter-up Animation fluide pour les Statistiques Clés
+            const statNumbers = document.querySelectorAll('.adeco-stat-number[data-target]');
+            const statsBanner = document.querySelector('.adeco-stats-banner');
+            if (statNumbers.length > 0 && statsBanner && 'IntersectionObserver' in window) {
+                let hasAnimated = false;
+                const statsObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !hasAnimated) {
+                            hasAnimated = true;
+                            statNumbers.forEach(el => {
+                                const target = parseInt(el.getAttribute('data-target'), 10);
+                                const prefix = el.getAttribute('data-prefix') || '';
+                                const suffix = el.getAttribute('data-suffix') || '';
+                                const duration = 1800;
+                                const startTime = performance.now();
+
+                                function updateCount(currentTime) {
+                                    const elapsed = currentTime - startTime;
+                                    const progress = Math.min(elapsed / duration, 1);
+                                    // Courbe d'atténuation cubique (ease-out cubic)
+                                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                                    const currentVal = Math.floor(easeOut * target);
+                                    el.textContent = `${prefix}${currentVal}${suffix}`;
+                                    if (progress < 1) {
+                                        requestAnimationFrame(updateCount);
+                                    } else {
+                                        el.textContent = `${prefix}${target}${suffix}`;
+                                    }
+                                }
+                                requestAnimationFrame(updateCount);
+                            });
+                        }
+                    });
+                }, { threshold: 0.25 });
+                statsObserver.observe(statsBanner);
+            }
+
+            // 13. Barre de Progression de Lecture en temps réel
+            const progressBar = document.getElementById('scrollProgressBar');
+            if (progressBar) {
+                function updateProgressBar() {
+                    const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+                    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                    progressBar.style.width = Math.min(Math.max(scrolled, 0), 100) + '%';
+                }
+                window.addEventListener('scroll', updateProgressBar, { passive: true });
+                updateProgressBar();
             }
         });
     </script>

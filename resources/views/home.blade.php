@@ -79,7 +79,7 @@
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="9 16 12 19 19 12"></polyline></svg>
                     </div>
                     <div class="adeco-stat-info">
-                        <span class="adeco-stat-number">+23 ans</span>
+                        <span class="adeco-stat-number" data-target="23" data-prefix="+" data-suffix=" ans">+23 ans</span>
                         <span class="adeco-stat-label">d'engagement social</span>
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
                     </div>
                     <div class="adeco-stat-info">
-                        <span class="adeco-stat-number">+20</span>
+                        <span class="adeco-stat-number" data-target="20" data-prefix="+" data-suffix="">+20</span>
                         <span class="adeco-stat-label">départements actifs</span>
                     </div>
                 </div>
@@ -101,7 +101,7 @@
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                     </div>
                     <div class="adeco-stat-info">
-                        <span class="adeco-stat-number">+2K</span>
+                        <span class="adeco-stat-number" data-target="2" data-prefix="+" data-suffix="K">+2K</span>
                         <span class="adeco-stat-label">femmes leaders</span>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
                     </div>
                     <div class="adeco-stat-info">
-                        <span class="adeco-stat-number">+1K</span>
+                        <span class="adeco-stat-number" data-target="1" data-prefix="+" data-suffix="K">+1K</span>
                         <span class="adeco-stat-label">jeunes formés</span>
                     </div>
                 </div>
