@@ -697,20 +697,6 @@
             background: linear-gradient(180deg, #012b52 0%, #01396b 100%) !important;
         }
 
-        /* Barre de Progression de Lecture Haute Précision */
-        .scroll-progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3.5px;
-            width: 0%;
-            background: linear-gradient(90deg, #014e93 0%, #0284c7 60%, #f2ba0d 100%);
-            z-index: 10002;
-            transition: width 0.08s ease-out;
-            box-shadow: 0 1px 6px rgba(242, 186, 13, 0.45);
-            pointer-events: none;
-        }
-
         /* Bouton d'Action Rapide Discret (Flottant) */
         .floating-quick-action {
             position: fixed;
@@ -787,9 +773,6 @@
     @stack('styles')
 </head>
 <body class="vitrine antialiased">
-
-    <!-- Barre de Progression de Lecture Haute Précision -->
-    <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
 
     <a class="skip-link" href="#content">Aller au contenu</a>
 
@@ -1221,19 +1204,6 @@
                     });
                 }, { threshold: 0.25 });
                 statsObserver.observe(statsBanner);
-            }
-
-            // 13. Barre de Progression de Lecture en temps réel
-            const progressBar = document.getElementById('scrollProgressBar');
-            if (progressBar) {
-                function updateProgressBar() {
-                    const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-                    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-                    progressBar.style.width = Math.min(Math.max(scrolled, 0), 100) + '%';
-                }
-                window.addEventListener('scroll', updateProgressBar, { passive: true });
-                updateProgressBar();
             }
         });
     </script>
