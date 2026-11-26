@@ -87,6 +87,18 @@
             box-shadow: 0 2px 10px rgba(1, 57, 107, 0.06) !important;
         }
 
+        /* Suppression absolue de la barre de progression au-dessus du header */
+        .scroll-progress,
+        .site-header .scroll-progress {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            width: 0 !important;
+            height: 0 !important;
+            position: absolute !important;
+            pointer-events: none !important;
+        }
+
         .vitrine .nav-links {
             text-transform: none !important;
             font-family: 'Gotham', 'Montserrat', -apple-system, sans-serif !important;
@@ -779,7 +791,6 @@
     <!-- Header Officiel SIMA (Blanc avec écritures bleues) -->
     <div class="vitrine vitrine-chrome">
         <header class="site-header">
-            <span class="scroll-progress" aria-hidden="true"></span>
             <div class="nav-wrap">
                 <a class="logo logo--header" aria-label="Groupe ADECO, retour à l’accueil" href="/">
                     <img class="managed-image logo-image" src="{{ asset('brand/adeco-logo-cropped.png') }}" alt="Logo Groupe ADECO" style="height: 76px; width: auto; object-fit: contain;" />
