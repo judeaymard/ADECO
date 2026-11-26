@@ -209,18 +209,88 @@
             box-shadow: 7px 5px 0 #01396b !important;
         }
 
-        .languages {
-            border: 1px solid #d9e0e6 !important;
-            background: #ffffff !important;
+        /* ========================================================
+           CUSTOMISATION SÉLECTEUR DE LANGUE (SEGMENTED CONTROL VIP)
+           ======================================================== */
+        .vitrine .languages {
+            display: inline-flex !important;
+            align-items: center !important;
+            position: relative !important;
+            background: #f1f5f9 !important;
+            border: 1px solid rgba(1, 78, 147, 0.16) !important;
+            border-radius: 9999px !important;
+            padding: 3px !important;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(1, 78, 147, 0.05) !important;
+            height: 36px !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+            gap: 0 !important;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
         }
 
-        .languages button {
+        .vitrine .languages:hover {
+            border-color: rgba(1, 78, 147, 0.35) !important;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06), 0 3px 10px rgba(1, 78, 147, 0.12) !important;
+        }
+
+        /* Curseur glissant animé fluide */
+        .vitrine .languages .language-indicator {
+            position: absolute !important;
+            top: 3px !important;
+            left: 3px !important;
+            bottom: 3px !important;
+            width: calc(50% - 3px) !important;
+            height: calc(100% - 6px) !important;
+            background: linear-gradient(135deg, #014e93 0%, #01396b 100%) !important;
+            border-radius: 9999px !important;
+            box-shadow: 0 2px 6px rgba(1, 78, 147, 0.35) !important;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            z-index: 1 !important;
+            pointer-events: none !important;
+            transform: translateX(0) !important;
+        }
+
+        .vitrine .languages.language-en .language-indicator {
+            transform: translateX(100%) !important;
+        }
+
+        /* Boutons de langue */
+        .vitrine .languages button {
+            position: relative !important;
+            z-index: 2 !important;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 9999px !important;
+            padding: 0 13px !important;
+            height: 100% !important;
+            min-width: 38px !important;
+            font-family: 'Gotham', 'Montserrat', 'Inter', sans-serif !important;
+            font-size: 11.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.06em !important;
+            text-transform: uppercase !important;
+            color: #64748b !important;
+            cursor: pointer !important;
+            transition: color 0.25s ease, transform 0.15s ease !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            outline: none !important;
+            user-select: none !important;
+        }
+
+        .vitrine .languages button:hover {
             color: #01396b !important;
         }
 
-        .languages button.active {
-            background: #014e93 !important;
+        .vitrine .languages button:active {
+            transform: scale(0.93) !important;
+        }
+
+        .vitrine .languages button.active {
             color: #ffffff !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+            background: transparent !important; /* L'arrière-plan bleu est assuré par le curseur glissant ! */
         }
 
         /* Centrage absolu et parfait des menus du header sur grand écran */
@@ -807,7 +877,7 @@
                 </nav>
 
                 <div class="nav-actions" style="display: flex; align-items: center; gap: 14px;">
-                    <span class="languages language-fr" role="group" aria-label="Choix de la langue">
+                    <span class="languages language-fr" role="group" aria-label="Choix de la langue" id="languageSwitcher">
                         <span class="language-indicator" aria-hidden="true"></span>
                         <button type="button" lang="fr" class="active" aria-pressed="true">FR</button>
                         <button type="button" lang="en" class="" aria-pressed="false">EN</button>
@@ -1215,6 +1285,44 @@
                     });
                 }, { threshold: 0.25 });
                 statsObserver.observe(statsBanner);
+            }
+
+            // 14. Sélecteur de Langue Interactif et Fluide (Capsule Segmentée)
+            const langSwitcher = document.getElementById('languageSwitcher') || document.querySelector('.languages');
+            if (langSwitcher) {
+                const btnFr = langSwitcher.querySelector('button[lang="fr"]');
+                const btnEn = langSwitcher.querySelector('button[lang="en"]');
+
+                function setLang(lang) {
+                    if (lang === 'en') {
+                        langSwitcher.classList.remove('language-fr');
+                        langSwitcher.classList.add('language-en');
+                        if (btnEn) {
+                            btnEn.classList.add('active');
+                            btnEn.setAttribute('aria-pressed', 'true');
+                        }
+                        if (btnFr) {
+                            btnFr.classList.remove('active');
+                            btnFr.setAttribute('aria-pressed', 'false');
+                        }
+                        if (window.showSimaToast) window.showSimaToast('Langue : English (Version internationale)');
+                    } else {
+                        langSwitcher.classList.remove('language-en');
+                        langSwitcher.classList.add('language-fr');
+                        if (btnFr) {
+                            btnFr.classList.add('active');
+                            btnFr.setAttribute('aria-pressed', 'true');
+                        }
+                        if (btnEn) {
+                            btnEn.classList.remove('active');
+                            btnEn.setAttribute('aria-pressed', 'false');
+                        }
+                        if (window.showSimaToast) window.showSimaToast('Langue : Français');
+                    }
+                }
+
+                if (btnFr) btnFr.addEventListener('click', (e) => { e.preventDefault(); setLang('fr'); });
+                if (btnEn) btnEn.addEventListener('click', (e) => { e.preventDefault(); setLang('en'); });
             }
         });
     </script>
