@@ -564,16 +564,16 @@
         }
 
         /* ========================================================
-           CUSTOMISATION BANDEAU & CARTES STATISTIQUES VIP PRESTIGE
+           CUSTOMISATION BANDEAU & DOCK STATISTIQUES PRESTIGE VIP
            ======================================================== */
         .adeco-stats-banner {
-            background: linear-gradient(135deg, #012444 0%, #01396b 50%, #014e93 100%) !important;
-            padding: 30px 0 !important;
+            background: linear-gradient(180deg, #012444 0%, #013666 100%) !important;
+            padding: 32px 0 !important;
             width: 100% !important;
             position: relative !important;
             z-index: 5 !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 10px 35px rgba(0, 0, 0, 0.22) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 36px rgba(0, 0, 0, 0.18) !important;
         }
 
         .adeco-stats-container {
@@ -581,93 +581,84 @@
             margin: 0 auto !important;
         }
 
+        /* Le Dock Unifié : une seule barre blanche architecturée & fluide */
         .adeco-stats-grid {
             display: grid !important;
             grid-template-columns: repeat(4, 1fr) !important;
-            gap: 18px !important;
+            background: #ffffff !important;
+            border-radius: 20px !important;
+            padding: 6px 0 !important;
+            box-shadow: 0 18px 40px -10px rgba(1, 30, 58, 0.28), 0 4px 12px -2px rgba(0, 0, 0, 0.05) !important;
+            border: 1px solid rgba(226, 232, 240, 0.9) !important;
+            overflow: hidden !important;
+            gap: 0 !important;
         }
 
+        /* Chaque cellule du dock */
         .adeco-stat-card {
-            background: rgba(255, 255, 255, 0.96) !important;
-            backdrop-filter: blur(16px) !important;
-            -webkit-backdrop-filter: blur(16px) !important;
-            border: 1px solid rgba(255, 255, 255, 0.85) !important;
-            border-radius: 18px !important;
-            padding: 20px 22px !important;
-            box-shadow: 0 12px 28px -6px rgba(1, 43, 82, 0.22), 0 4px 10px -2px rgba(0, 0, 0, 0.06) !important;
+            background: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 20px 24px !important;
+            box-shadow: none !important;
             display: flex !important;
             align-items: center !important;
+            justify-content: center !important;
             gap: 16px !important;
             position: relative !important;
-            overflow: hidden !important;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background 0.3s ease, border-color 0.3s ease !important;
+            overflow: visible !important;
+            transition: background 0.25s ease !important;
         }
 
-        /* Liseré d'accent supérieur doré/bleu souverain */
-        .adeco-stat-card::after {
-            content: "" !important;
-            position: absolute !important;
-            top: 0 !important;
-            left: 20px !important;
-            right: 20px !important;
-            height: 3px !important;
-            background: linear-gradient(90deg, #014e93 0%, #0284c7 60%, #f2ba0d 100%) !important;
-            border-radius: 0 0 4px 4px !important;
-            opacity: 0.85 !important;
-            transition: opacity 0.3s ease, left 0.3s ease, right 0.3s ease !important;
-        }
-
-        /* Reflet lumineux balayant au survol */
+        /* Pas de liseré ni reflet parasite */
         .adeco-stat-card::before {
-            content: "" !important;
-            position: absolute !important;
-            top: 0 !important;
-            left: -100% !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent) !important;
-            transition: left 0.7s ease !important;
-            pointer-events: none !important;
-            z-index: 3 !important;
+            display: none !important;
         }
 
-        .adeco-stat-card:hover::before {
-            left: 100% !important;
+        /* Délimiteurs verticaux subtils et architecturés */
+        .adeco-stat-card:not(:last-child)::after {
+            content: "" !important;
+            position: absolute !important;
+            right: 0 !important;
+            top: 20% !important;
+            height: 60% !important;
+            width: 1px !important;
+            background: #e2e8f0 !important;
+            border-radius: 1px !important;
+            opacity: 1 !important;
+            transition: opacity 0.2s ease !important;
         }
 
         .adeco-stat-card:hover {
-            transform: translateY(-6px) !important;
-            box-shadow: 0 20px 38px -8px rgba(1, 43, 82, 0.32), 0 8px 16px -4px rgba(0, 0, 0, 0.08) !important;
-            background: #ffffff !important;
-            border-color: #ffffff !important;
+            background: #f8fafc !important;
+            transform: none !important;
+            box-shadow: none !important;
         }
 
-        .adeco-stat-card:hover::after {
-            left: 12px !important;
-            right: 12px !important;
-            opacity: 1 !important;
-        }
-
-        /* Icône pastille Squircle moderne */
+        /* Icône : pastille bleue douce élégante */
         .adeco-stat-icon {
-            width: 50px !important;
-            height: 50px !important;
-            border-radius: 14px !important;
-            background: linear-gradient(135deg, rgba(1, 78, 147, 0.1) 0%, rgba(2, 132, 199, 0.05) 100%) !important;
-            border: 1px solid rgba(1, 78, 147, 0.14) !important;
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 2px 6px rgba(1, 78, 147, 0.08) !important;
+            width: 48px !important;
+            height: 48px !important;
+            border-radius: 12px !important;
+            background: #f0f7ff !important;
+            border: 1px solid #dbeafe !important;
+            box-shadow: none !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
             flex-shrink: 0 !important;
             color: #014e93 !important;
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease !important;
+            transition: all 0.25s ease !important;
         }
 
         .adeco-stat-card:hover .adeco-stat-icon {
-            transform: scale(1.1) rotate(4deg) !important;
-            background: linear-gradient(135deg, rgba(1, 78, 147, 0.16) 0%, rgba(2, 132, 199, 0.1) 100%) !important;
-            border-color: rgba(1, 78, 147, 0.28) !important;
+            background: #014e93 !important;
+            color: #ffffff !important;
+            border-color: #014e93 !important;
+            transform: scale(1.06) !important;
+            box-shadow: 0 4px 12px rgba(1, 78, 147, 0.25) !important;
         }
 
         .adeco-stat-info {
@@ -675,27 +666,32 @@
             flex-direction: column !important;
         }
 
-        /* Chiffre royal en dégradé métallique Saira */
+        /* Chiffre royal ADECO net, franc et confiant */
         .adeco-stat-number {
             font-family: 'Saira', sans-serif !important;
-            font-size: 32px !important;
+            font-size: 28px !important;
             font-weight: 800 !important;
-            line-height: 1.1 !important;
-            background: linear-gradient(135deg, #012b52 0%, #014e93 55%, #0284c7 100%) !important;
-            -webkit-background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
+            line-height: 1.15 !important;
+            color: #012b52 !important;
             display: inline-block !important;
             letter-spacing: -0.02em !important;
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
             margin: 0 !important;
+            transition: color 0.2s ease !important;
         }
 
-        /* Libellé ardoise chic haute lisibilité */
+        .adeco-stat-card:hover .adeco-stat-number {
+            color: #014e93 !important;
+        }
+
+        /* Libellé moderne ardoise haute lisibilité */
         .adeco-stat-label {
             font-family: 'Inter', -apple-system, sans-serif !important;
-            font-size: 13.5px !important;
-            font-weight: 600 !important;
-            color: #475569 !important;
-            margin: 4px 0 0 !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
+            color: #64748b !important;
+            margin: 3px 0 0 !important;
             line-height: 1.25 !important;
             letter-spacing: -0.01em !important;
         }
@@ -719,7 +715,23 @@
             }
             .adeco-stats-grid {
                 grid-template-columns: repeat(2, 1fr) !important;
-                gap: 14px !important;
+                border-radius: 18px !important;
+            }
+            .adeco-stat-card:nth-child(1),
+            .adeco-stat-card:nth-child(2) {
+                border-bottom: 1px solid #e2e8f0 !important;
+            }
+            .adeco-stat-card:nth-child(odd)::after {
+                content: "" !important;
+                position: absolute !important;
+                right: 0 !important;
+                top: 20% !important;
+                height: 60% !important;
+                width: 1px !important;
+                background: #e2e8f0 !important;
+            }
+            .adeco-stat-card:nth-child(even)::after {
+                display: none !important;
             }
             .adeco-control {
                 width: 42px;
@@ -733,7 +745,7 @@
             }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             .adeco-hero-carousel {
                 height: 420px;
                 min-height: 420px;
@@ -749,17 +761,11 @@
             }
             .adeco-stats-grid {
                 grid-template-columns: repeat(2, 1fr) !important;
-                gap: 10px !important;
+                border-radius: 16px !important;
             }
             .adeco-stat-card {
-                padding: 12px 12px !important;
+                padding: 14px 12px !important;
                 gap: 10px !important;
-                border-radius: 14px !important;
-            }
-            .adeco-stat-card::after {
-                left: 12px !important;
-                right: 12px !important;
-                height: 2.5px !important;
             }
             .adeco-stat-icon {
                 width: 38px !important;
@@ -774,7 +780,7 @@
                 font-size: 22px !important;
             }
             .adeco-stat-label {
-                font-size: 11.5px !important;
+                font-size: 11px !important;
                 line-height: 1.2 !important;
             }
         }
